@@ -14,31 +14,31 @@
   </defs>
 
   <rect width="1400" height="760" rx="32" fill="#F4F8FB"/>
-  <text x="80" y="108" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Operational flow</text>
-  <text x="80" y="146" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="22">From raw Oracle evidence to action-ready reporting.</text>
+  <text x="80" y="108" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">Operational flow</text>
+  <text x="80" y="146" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="22">From raw Oracle evidence to action-ready reporting.</text>
 
   <g>
     <rect x="80" y="186" width="154" height="52" rx="26" fill="#E2F2FF"/>
-    <text x="117" y="219" fill="#1D4ED8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Oracle SQL</text>
+    <text x="117" y="219" fill="#1D4ED8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Oracle SQL</text>
     <rect x="252" y="186" width="154" height="52" rx="26" fill="#DCFCE7"/>
-    <text x="301" y="219" fill="#15803D" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Linux OS</text>
+    <text x="301" y="219" fill="#15803D" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Linux OS</text>
     <rect x="424" y="186" width="170" height="52" rx="26" fill="#FEF3C7"/>
-    <text x="464" y="219" fill="#B45309" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Runbooks</text>
+    <text x="464" y="219" fill="#B45309" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Runbooks</text>
     <rect x="612" y="186" width="196" height="52" rx="26" fill="#EDE9FE"/>
-    <text x="648" y="219" fill="#6D28D9" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Local knowledge</text>
+    <text x="648" y="219" fill="#6D28D9" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Local knowledge</text>
   </g>
 
   <g filter="url(#cardShadow)">
     <rect x="80" y="290" width="270" height="286" rx="28" fill="url(#panel)" stroke="#D6E4EE"/>
     <circle cx="128" cy="346" r="22" fill="#0F766E"/>
-    <text x="121" y="353" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">1</text>
-    <text x="164" y="354" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">Collect</text>
-    <text x="112" y="412" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">SQL evidence from Oracle views</text>
-    <text x="112" y="448" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">Filesystem and process checks</text>
-    <text x="112" y="484" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">Raw outputs and metrics JSON</text>
+    <text x="121" y="353" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">1</text>
+    <text x="164" y="354" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">Collect</text>
+    <text x="112" y="412" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">SQL evidence from Oracle views</text>
+    <text x="112" y="448" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">Filesystem and process checks</text>
+    <text x="112" y="484" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">Raw outputs and metrics JSON</text>
     <rect x="112" y="518" width="188" height="14" rx="7" fill="#D7F5EF"/>
     <rect x="112" y="518" width="164" height="14" rx="7" fill="#14B8A6"/>
-    <text x="112" y="555" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="17">collector shell + sql</text>
+    <text x="112" y="555" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="17">collector shell + sql</text>
   </g>
 
   <g>
@@ -49,14 +49,14 @@
   <g filter="url(#cardShadow)">
     <rect x="470" y="290" width="270" height="286" rx="28" fill="url(#panel)" stroke="#D6E4EE"/>
     <circle cx="518" cy="346" r="22" fill="#1D4ED8"/>
-    <text x="511" y="353" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">2</text>
-    <text x="554" y="354" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">Analyze</text>
-    <text x="502" y="412" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">Findings, severity and scoring</text>
-    <text x="502" y="448" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">Historical trend and recurrence</text>
-    <text x="502" y="484" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">Optional RAG context enrichment</text>
+    <text x="511" y="353" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">2</text>
+    <text x="554" y="354" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">Analyze</text>
+    <text x="502" y="412" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">Findings, severity and scoring</text>
+    <text x="502" y="448" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">Historical trend and recurrence</text>
+    <text x="502" y="484" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">Optional RAG context enrichment</text>
     <rect x="502" y="518" width="188" height="14" rx="7" fill="#DDEBFF"/>
     <rect x="502" y="518" width="172" height="14" rx="7" fill="#3B82F6"/>
-    <text x="502" y="555" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="17">analyzer + local policy engine</text>
+    <text x="502" y="555" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="17">analyzer + local policy engine</text>
   </g>
 
   <g>
@@ -67,14 +67,14 @@
   <g filter="url(#cardShadow)">
     <rect x="860" y="290" width="270" height="286" rx="28" fill="url(#panel)" stroke="#D6E4EE"/>
     <circle cx="908" cy="346" r="22" fill="#7C3AED"/>
-    <text x="901" y="353" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">3</text>
-    <text x="944" y="354" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">Recommend</text>
-    <text x="892" y="412" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">Executive HTML report</text>
-    <text x="892" y="448" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">DBA action plan and runbooks</text>
-    <text x="892" y="484" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="20">Suggested SQL for approval</text>
+    <text x="901" y="353" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">3</text>
+    <text x="944" y="354" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">Recommend</text>
+    <text x="892" y="412" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">Executive HTML report</text>
+    <text x="892" y="448" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">DBA action plan and runbooks</text>
+    <text x="892" y="484" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="20">Suggested SQL for approval</text>
     <rect x="892" y="518" width="188" height="14" rx="7" fill="#E9DEFF"/>
     <rect x="892" y="518" width="158" height="14" rx="7" fill="#8B5CF6"/>
-    <text x="892" y="555" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="17">recommendation-only outputs</text>
+    <text x="892" y="555" fill="#64748B" font-family="Arial, Helvetica, sans-serif" font-size="17">recommendation-only outputs</text>
   </g>
 
   <g>
@@ -92,8 +92,9 @@
   </g>
 
   <g filter="url(#cardShadow)">
-    <rect x="1030" y="602" width="302" height="102" rx="24" fill="#0F172A"/>
-    <text x="1181" y="641" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="18">History retention</text>
-    <text x="1181" y="678" text-anchor="middle" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Trend + evidence</text>
+    <rect x="1000" y="596" width="336" height="122" rx="24" fill="#0F172A"/>
+    <text x="1168" y="638" text-anchor="middle" fill="#93C5FD" font-family="Arial, Helvetica, sans-serif" font-size="18">History retention</text>
+    <text x="1168" y="677" text-anchor="middle" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Trend</text>
+    <text x="1168" y="704" text-anchor="middle" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">+ evidence</text>
   </g>
 </svg>
