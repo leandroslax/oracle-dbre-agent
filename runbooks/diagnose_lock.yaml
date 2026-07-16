@@ -1,0 +1,18 @@
+id: diagnose_lock
+title: Diagnose blocking sessions
+risk: medium
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Identify blocking and blocked sessions.
+  - Confirm user, module, machine and SQL_ID.
+  - Confirm business impact before killing any session.
+action_template: |
+  select sid, serial#, username, machine, module, status, sql_id
+  from v$session
+  where sid in (<SID_LIST>);
+validation:
+  - Confirm blocking chain is cleared.
+  - Confirm application impact.
+rollback:
+  - Killing sessions requires explicit DBA approval.

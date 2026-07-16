@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<style>
+body { margin:0; padding:0; background:#f3f6f8; color:#1f2933; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+.wrap { width:calc(100% - 32px); max-width:none; margin:0 auto; padding:16px; box-sizing:border-box; }
+.header { background:#12395b; color:#fff; padding:22px 24px; border-radius:8px 8px 0 0; }
+.header h1 { margin:0 0 8px 0; font-size:24px; }
+.brand { display:table; width:100%; }
+.brand-text { display:table-cell; vertical-align:middle; }
+.brand-logo { display:table-cell; width:240px; text-align:right; vertical-align:middle; }
+.brand-logo img { max-width:220px; max-height:74px; background:#fff; border-radius:6px; padding:8px; }
+.signature { background:#fff; border:1px solid #d9e2ec; padding:14px 18px; margin-bottom:14px; text-align:right; }
+.signature img { max-width:220px; max-height:70px; }
+.meta { color:#d9e8f5; font-size:13px; }
+.panel { background:#fff; border:1px solid #d9e2ec; padding:18px; margin-bottom:14px; overflow:hidden; }
+.grid { display:table; width:100%; border-spacing:10px; margin:8px -10px; }
+.card { display:table-cell; background:#fff; border:1px solid #d9e2ec; padding:14px; border-radius:6px; width:25%; }
+.mini-card { display:table-cell; background:#f8fafc; border:1px solid #d9e2ec; padding:12px; border-radius:6px; width:20%; }
+.label { color:#52606d; text-transform:uppercase; font-size:11px; font-weight:bold; }
+.value { font-size:24px; font-weight:bold; margin-top:5px; }
+.mini-value { font-size:22px; font-weight:bold; color:#12395b; margin-bottom:3px; }
+.mini-title { color:#334e68; font-size:12px; font-weight:bold; }
+.exec-summary { background:#f8fafc; border:1px solid #d9e2ec; border-left:6px solid #16803c; padding:14px 16px; margin-bottom:14px; }
+.exec-summary h2 { margin:0 0 8px 0; color:#12395b; font-size:20px; }
+.exec-line { color:#102a43; font-size:14px; line-height:1.45; }
+.semaphore-grid { display:table; width:100%; border-spacing:10px; margin:8px -10px; }
+.semaphore-card { display:table-cell; background:#fff; border:1px solid #d9e2ec; padding:12px; border-radius:6px; width:12.5%; }
+.semaphore-title { color:#334e68; font-size:12px; font-weight:bold; margin-bottom:8px; }
+.semaphore-status { display:inline-block; border-radius:999px; padding:5px 9px; color:#fff; font-size:11px; font-weight:bold; }
+.semaphore-status.ok { background:#16803c; }
+.semaphore-status.warning { background:#b7791f; }
+.semaphore-status.critical { background:#b42318; }
+.priority-list { margin:0; padding-left:18px; color:#102a43; }
+.priority-list li { margin:7px 0; line-height:1.45; }
+.tag { display:inline-block; border-radius:4px; padding:3px 7px; color:#fff; font-size:11px; font-weight:bold; margin-right:6px; }
+.tag.CRITICO { background:#b42318; }
+.tag.ATENCAO { background:#b7791f; }
+.tag.MELHORIA { background:#1f4e79; }
+.tag.OK { background:#16803c; }
+.delta-pos { color:#16803c; font-weight:bold; }
+.delta-neg { color:#b42318; font-weight:bold; }
+.delta-base { color:#52606d; font-weight:bold; }
+.critical { color:#b42318; }
+.warning { color:#b7791f; }
+.info { color:#1f4e79; }
+.ok { color:#16803c; }
+table { width:100%; border-collapse:collapse; margin-top:10px; table-layout:fixed; }
+th, td { border:1px solid #d9e2ec; padding:8px; text-align:left; vertical-align:top; overflow-wrap:anywhere; word-break:break-word; }
+th { background:#eef4f8; color:#12395b; }
+.nowrap { white-space:nowrap; }
+.object-name { white-space:nowrap; word-break:normal; overflow-wrap:normal; overflow:hidden; text-overflow:ellipsis; font-size:12px; line-height:1.25; }
+.index-name { white-space:nowrap; word-break:normal; overflow-wrap:normal; overflow:hidden; text-overflow:ellipsis; font-size:12px; line-height:1.25; }
+.single-line { white-space:nowrap; word-break:normal; overflow-wrap:normal; overflow:hidden; text-overflow:ellipsis; font-size:12px; line-height:1.25; }
+.sql-cell { font-family:Consolas, 'Courier New', monospace; font-size:12px; line-height:1.35; white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+.detail-row td { background:#eaf4fb; border-top:2px solid #7aaed6; color:#12395b; }
+.detail-title { color:#12395b; font-size:12px; font-weight:bold; text-transform:uppercase; margin-bottom:6px; }
+.detail-text { color:#102a43; font-size:13px; line-height:1.45; overflow-wrap:anywhere; word-break:break-word; }
+.tablespace-chart { margin-top:12px; }
+.ts-row { display:table; width:100%; border-bottom:1px solid #d9e2ec; padding:10px 0; }
+.ts-name { display:table-cell; width:160px; font-weight:bold; color:#12395b; vertical-align:middle; }
+.ts-bars { display:table-cell; vertical-align:middle; }
+.ts-meta { display:table-cell; width:260px; font-size:12px; color:#334e68; vertical-align:middle; padding-left:14px; }
+.bar-label { display:inline-block; width:92px; color:#52606d; font-size:11px; }
+.bar-track { display:inline-block; width:calc(100% - 120px); height:12px; background:#e5e7eb; border-radius:999px; overflow:hidden; vertical-align:middle; }
+.bar-used { height:12px; background:#b7791f; border-radius:999px; }
+.bar-effective { height:12px; background:#1f4e79; border-radius:999px; }
+.size-bar-track { height:16px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin-top:10px; }
+.size-bar-current { height:16px; background:#1f4e79; border-radius:999px; }
+.size-bar-forecast { height:16px; background:#7aaed6; border-radius:999px; }
+.badge { display:inline-block; border-radius:4px; padding:4px 7px; color:#fff; font-size:11px; font-weight:bold; }
+.badge.critical { background:#b42318; color:#fff; }
+.badge.warning { background:#b7791f; color:#fff; }
+.badge.info { background:#1f4e79; color:#fff; }
+pre { background:#f8fafc; color:#111827; border:1px solid #cbd5e1; padding:12px; border-radius:6px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; box-sizing:border-box; max-width:100%; font-family:Consolas, 'Courier New', monospace; font-size:13px; line-height:1.45; }
+.command-block { background:#f8fafc; color:#111827; border:1px solid #cbd5e1; padding:14px; border-radius:6px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; box-sizing:border-box; max-width:100%; font-family:Consolas, 'Courier New', monospace; font-size:13px; line-height:1.45; margin:12px 0; }
+.note { color:#52606d; font-size:12px; }
+.score-hero { background:#ffffff; border:1px solid #d9e2ec; border-left:8px solid #16803c; padding:22px; margin-bottom:14px; }
+.score-number { font-size:58px; line-height:1; font-weight:bold; color:#16803c; }
+.score-pill { display:inline-block; background:#e8f7ee; color:#16803c; border:1px solid #16803c; border-radius:999px; padding:6px 12px; font-weight:bold; font-size:12px; }
+.bar-wrap { background:#e5e7eb; height:10px; border-radius:999px; overflow:hidden; }
+.bar { height:10px; background:#1f4e79; border-radius:999px; }
+.rag-card { border:1px solid #d9e2ec; border-left:4px solid #1f4e79; background:#f8fafc; padding:12px; margin:10px 0; border-radius:6px; }
+.rag-title { color:#12395b; font-size:15px; font-weight:bold; margin-bottom:6px; }
+.rag-meta { color:#52606d; font-size:12px; margin-bottom:6px; }
+.rag-text { color:#102a43; font-size:13px; line-height:1.45; margin:4px 0; overflow-wrap:anywhere; word-break:break-word; }
+.rag-source { color:#52606d; font-size:12px; font-family:Consolas,'Courier New',monospace; }
+.checklist { margin:0; padding-left:18px; color:#102a43; line-height:1.55; }
+.status-new { color:#1f4e79; font-weight:bold; }
+.status-recurring { color:#b42318; font-weight:bold; }
+.status-watch { color:#b7791f; font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">
+      <div class="brand-text">
+        <h1>Oracle DBRE Action Plan</h1>
+        <div class="meta">Client: MUNDIAL LOGISTICS | Environment: PRODUCAO | Host: ELCID | SID: wmsprd | Run ID: 20260626_162036</div>
+      </div>
+      <div class="brand-logo"><img src="https://www.slax.com.br/logos/Mundial-Logo-Slogam-1.png" alt="Logo cliente"></div>
+    </div>
+  </div>
+  <div class="score-hero" style="background:#ffffff;border:1px solid #d9e2ec;border-left:8px solid #16803c;padding:22px;margin-bottom:14px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:0;margin:0;">
+      <tr>
+        <td style="border:0;padding:0 18px 0 0;vertical-align:middle;width:160px;">
+          <div style="width:132px;height:132px;border-radius:50%;background:#e8f7ee;border:6px solid #16803c;text-align:center;">
+            <div style="font-size:44px;line-height:48px;font-weight:bold;color:#16803c;padding-top:27px;">97</div>
+            <div style="font-size:12px;color:#16803c;font-weight:bold;">/ 100</div>
+          </div>
+        </td>
+        <td style="border:0;padding:0;vertical-align:middle;">
+          <h2 style="margin:0 0 8px 0;color:#12395b;font-size:24px;">DBRE Health Score</h2>
+          <div style="margin-bottom:10px;">
+            <span class="score-pill" style="display:inline-block;background:#e8f7ee;color:#16803c;border:1px solid #16803c;border-radius:999px;padding:6px 12px;font-weight:bold;font-size:12px;">SAUDAVEL</span>
+            <span style="display:inline-block;margin-left:8px;color:#52606d;font-size:13px;">Trend: <strong>stable</strong></span>
+          </div>
+          <div style="color:#334e68;font-size:14px;line-height:1.45;">
+            Score operacional consolidado do ambiente Oracle, ponderando disponibilidade, capacidade, backup, performance, seguranca e operacao.
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="exec-summary">
+    <h2>Resumo Executivo</h2>
+    <div class="exec-line"><strong>Status:</strong> 1 finding(s) de atencao exigem acompanhamento DBA.</div>
+    <div class="exec-line"><strong>Principais frentes:</strong> 49 melhoria(s) de query, 10 CREATE INDEX sugerido(s), 11 risco(s) de profile, 0 critico(s), 1 atencao.</div>
+  </div>
+  <div class="panel">
+    <h2>Evolucao Desde o Ultimo Relatorio</h2>
+    <p class="note">Compara a coleta atual com o relatorio anterior salvo no historico local do agente. Reducao em itens pendentes indica que a melhoria foi aplicada, deixou de aparecer como evidencia ou teve impacto positivo na priorizacao.</p>
+    <table>
+      <tr><th>Indicador</th><th>Anterior</th><th>Atual</th><th>Leitura</th></tr>
+      <tr><td>Score geral</td><td>97</td><td>97</td><td>sem mudanca</td></tr>
+      <tr><td>Score performance</td><td>90</td><td>90</td><td>sem mudanca</td></tr>
+      <tr><td>Melhorias de query pendentes</td><td>49</td><td>49</td><td>sem mudanca</td></tr>
+      <tr><td>CREATE INDEX para aprovacao</td><td>10</td><td>10</td><td>sem mudanca</td></tr>
+      <tr><td>Revisoes de indice</td><td>15</td><td>15</td><td>sem mudanca</td></tr>
+      <tr><td>Riscos de profile</td><td>11</td><td>11</td><td>sem mudanca</td></tr>
+      <tr><td>Findings criticos</td><td>0</td><td>0</td><td>sem mudanca</td></tr>
+      <tr><td>Findings de atencao</td><td>1</td><td>1</td><td>sem mudanca</td></tr>
+      <tr><td>Execucoes impactadas por indices sugeridos</td><td>175828</td><td>175828</td><td>sem mudanca</td></tr>
+      <tr><td>Buffer gets impactados por indices sugeridos</td><td>12465907197</td><td>12465907197</td><td>sem mudanca</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;color:#12395b;">Acoes Prioritarias</h2>
+    <ol class="priority-list">
+      <li><span class="tag ATENCAO">ATENCAO</span>Revisar runbook review_profile: 11 risky profile settings detected for profile(s): ORA_STIG_PROFILE, GSM_PROF, HORUS_PROFILE, DEFAULT. See Profiles e Seguranca for exact parameters and approved command drafts.</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h2>Runbooks Tecnicos Por Finding</h2>
+    <p class="note">Resumo operacional para analise DBA: causa provavel, impacto, validacao e acao recomendada. Nenhuma correcao e executada automaticamente.</p>
+    <table>
+      <tr><th>Severidade</th><th>Finding</th><th>Causa Provavel</th><th>Impacto</th><th>Validacao</th><th>Acao Recomendada</th></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td><strong>profile_security</strong><br><span class="note">11 risky profile settings detected for profile(s): ORA_STIG_PROFILE, GSM_PROF, HORUS_PROFILE, DEFAULT. See Profiles e Seguranca for exact parameters and approved command drafts.</span></td><td>Profiles com parametros fora da politica recomendada.</td><td>Risco de seguranca, auditoria ou governanca de acesso.</td><td>Validar usuarios afetados e politica de senha/bloqueio do cliente.</td><td>Ajustar profile em janela aprovada se aderente a politica.</td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td><strong>index_candidates</strong><br><span class="note">15 SQL plan entries with frequent FULL TABLE ACCESS were detected for DBA review. 10 CREATE INDEX draft(s) were generated only where predicate columns could be inferred.</span></td><td>SQLs frequentes com full table scan e predicados candidatos a indice.</td><td>Consumo elevado de CPU/I/O/buffer cache e aumento de tempo de resposta.</td><td>Validar plano, seletividade, estatisticas, indices existentes e impacto em DML.</td><td>Testar indice em ambiente controlado ou ajustar SQL/estatisticas.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;color:#12395b;">Semaforo Por Area</h2>
+    <div class="semaphore-grid">
+      <div class="semaphore-card"><div class="semaphore-title">Banco</div><span class="semaphore-status ok">OK</span></div>
+      <div class="semaphore-card"><div class="semaphore-title">Listener</div><span class="semaphore-status ok">OK</span></div>
+      <div class="semaphore-card"><div class="semaphore-title">RMAN</div><span class="semaphore-status ok">OK</span></div>
+      <div class="semaphore-card"><div class="semaphore-title">Data Pump</div><span class="semaphore-status ok">OK</span></div>
+      <div class="semaphore-card"><div class="semaphore-title">Capacidade</div><span class="semaphore-status ok">OK</span></div>
+      <div class="semaphore-card"><div class="semaphore-title">Performance</div><span class="semaphore-status warning">ATENCAO</span></div>
+      <div class="semaphore-card"><div class="semaphore-title">Seguranca</div><span class="semaphore-status warning">ATENCAO</span></div>
+      <div class="semaphore-card"><div class="semaphore-title">Jobs</div><span class="semaphore-status ok">OK</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;color:#12395b;">Deteccao de Regressao</h2>
+    <table>
+      <tr><th>Indicador</th><th>Atual</th><th>Anterior</th><th>Delta</th></tr>
+      <tr><td>Score Geral</td><td>97</td><td>97</td><td>0</td></tr>
+      <tr><td>Disponibilidade</td><td>100</td><td>100</td><td>0</td></tr>
+      <tr><td>Capacidade</td><td>100</td><td>100</td><td>0</td></tr>
+      <tr><td>Backup/Recovery</td><td>100</td><td>100</td><td>0</td></tr>
+      <tr><td>Performance</td><td>90</td><td>90</td><td>0</td></tr>
+      <tr><td>Seguranca</td><td>96</td><td>96</td><td>0</td></tr>
+      <tr><td>Operacoes</td><td>100</td><td>100</td><td>0</td></tr>
+      <tr><td>Findings Criticos</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>Findings Atencao</td><td>1</td><td>1</td><td>0</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;color:#12395b;">Recorrencia dos Findings</h2>
+    <p class="note">Classificacao baseada no historico local por severidade, check, runbook e mensagem. Ajuda a separar problema novo de item recorrente.</p>
+    <table>
+      <tr><th>Status</th><th>Ocorrencias Anteriores</th><th>Severidade</th><th>Check</th><th>Runbook</th><th>Resumo</th></tr>
+      <tr><td class="status-recurring">RECORRENTE</td><td>12</td><td>warning</td><td>profile_security</td><td>review_profile</td><td>11 risky profile settings detected for profile(s): ORA_STIG_PROFILE, GSM_PROF, HORUS_PROFILE, DEFAULT. See Profiles e Seguranca for exact parameters and approved command drafts.</td></tr>
+      <tr><td class="status-recurring">RECORRENTE</td><td>12</td><td>info</td><td>index_candidates</td><td>review_index_candidates</td><td>15 SQL plan entries with frequent FULL TABLE ACCESS were detected for DBA review. 10 CREATE INDEX draft(s) were generated only where predicate columns could be inferred.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;color:#12395b;">Melhorias Detectadas</h2>
+    <div class="grid">
+      <div class="mini-card"><div class="mini-value">49</div><div class="mini-title">Melhorias de Query</div></div>
+      <div class="mini-card"><div class="mini-value">15</div><div class="mini-title">Revisoes de Indice</div></div>
+      <div class="mini-card"><div class="mini-value">10</div><div class="mini-title">CREATE INDEX Sugeridos</div></div>
+      <div class="mini-card"><div class="mini-value">11</div><div class="mini-title">Riscos de Profile</div></div>
+      <div class="mini-card"><div class="mini-value">2</div><div class="mini-title">Findings Prioritarios</div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;color:#12395b;">Inventario Operacional</h2>
+    <table>
+      <tr><th>Item</th><th>Valor</th><th>Leitura DBRE</th></tr>
+      <tr><td>Database</td><td>N/A</td><td>Nome do banco coletado em v$database</td></tr>
+      <tr><td>Open Mode</td><td>N/A</td><td>Banco deve estar READ WRITE para operacao normal primaria</td></tr>
+      <tr><td>Role</td><td>N/A</td><td>Papel operacional do banco</td></tr>
+      <tr><td>Log Mode</td><td>N/A</td><td>ARCHIVELOG e esperado para recuperacao ponto-no-tempo</td></tr>
+      <tr><td>Data de criacao</td><td>N/A</td><td>Data de criacao reportada por v$database</td></tr>
+      <tr><td>Instancia</td><td>N/A</td><td>Status: N/A</td></tr>
+      <tr><td>Ultimo startup</td><td>N/A</td><td>Data/hora do ultimo startup da instancia</td></tr>
+      <tr><td>Host</td><td>ELCID</td><td>Servidor onde a instancia respondeu</td></tr>
+      <tr><td>Versao Oracle</td><td>N/A</td><td>Versao reportada por v$instance</td></tr>
+      <tr><td>Processes simultaneos</td><td>0 / 0 (0%)</td><td>Processos simultaneos atuais sobre o parametro processes; maximo observado nesta instancia: 0</td></tr>
+      <tr><td>Sessions simultaneas</td><td>0 / 0 (0%)</td><td>Sessoes simultaneas atuais sobre o parametro sessions; maximo observado nesta instancia: 0</td></tr>
+      <tr><td>Objetos invalidos</td><td>0</td><td>Objetos invalidos fora de SYS/SYSTEM</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;color:#12395b;">Objetos Invalidos</h2>
+    <p class="note">Objetos invalidos fora de SYS/SYSTEM. O comando sugerido recompila o objeto; se continuar invalido, consultar os erros em DBA_ERRORS e corrigir a dependencia, pacote, view, trigger ou objeto referenciado.</p>
+    <p class="note">Nenhum objeto invalido fora de SYS/SYSTEM foi encontrado nesta coleta.</p>
+  </div>
+  <div class="panel" style="background:#fff;border:1px solid #d9e2ec;padding:18px;margin-bottom:14px;">
+    <h2 style="margin-top:0;color:#12395b;">Score Por Dominio</h2>
+    <p class="note">Score DBRE ponderado: <strong>97/100 - BAIXO RISCO</strong>. Pesos: disponibilidade 25%, backup 25%, capacidade 20%, performance 20%, seguranca 10%.</p>
+    <table>
+      <tr><th>Dominio</th><th>Score</th><th>Leitura DBRE</th></tr>
+      <tr><td><strong>Availability</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#16803c;width:100%;"></div></div></td><td>Instancia e listener</td></tr>
+      <tr><td><strong>Capacity</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:100%;"></div></div></td><td>Tablespaces e filesystems</td></tr>
+      <tr><td><strong>Backup/Recovery</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:100%;"></div></div></td><td>RMAN/Data Pump e prontidao de recuperacao</td></tr>
+      <tr><td><strong>Performance</strong></td><td><strong>90</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:90%;"></div></div></td><td>Top SQL e candidatos de indice</td></tr>
+      <tr><td><strong>Security</strong></td><td><strong>96</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:96%;"></div></div></td><td>Profiles e postura basica de seguranca</td></tr>
+      <tr><td><strong>Operations</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:100%;"></div></div></td><td>Jobs, locks e alert log</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <div class="grid">
+      <div class="card"><div class="label">Findings</div><div class="value">2</div></div>
+      <div class="card"><div class="label">Critical</div><div class="value critical">0</div></div>
+      <div class="card"><div class="label">Warning</div><div class="value warning">1</div></div>
+      <div class="card"><div class="label">Info</div><div class="value info">1</div></div>
+    </div>
+    <p class="note">Nenhuma acao corretiva foi executada automaticamente. Todos os comandos abaixo sao sugestoes e exigem aprovacao do DBA.</p>
+  </div>
+  <div class="panel">
+    <h2>Tamanho do Banco de Dados</h2>
+    <p class="note">Tamanho consolidado pelas tablespaces coletadas. A projecao de 12 meses usa o historico local do agente quando houver dados suficientes.</p>
+    <div class="grid">
+      <div class="mini-card"><div class="mini-value">0 GB</div><div class="mini-title">Alocado Atual</div></div>
+      <div class="mini-card"><div class="mini-value">0 GB</div><div class="mini-title">Usado Aproximado</div></div>
+      <div class="mini-card"><div class="mini-value">0 GB</div><div class="mini-title">Maxsize Possivel</div></div>
+      <div class="mini-card"><div class="mini-value">Aguardando</div><div class="mini-title">Possivel em 12 Meses</div></div>
+      <div class="mini-card"><div class="mini-value">Aguardando</div><div class="mini-title">Crescimento Medio</div></div>
+    </div>
+    <div class="size-bar-track"><div class="size-bar-current" style="width:0%;"></div></div>
+    <div class="note">Status da projecao: <strong>BASELINE</strong>. Historico insuficiente: aguardando pelo menos 31 dias validos para projetar crescimento com confianca. Espaco efetivo livre atual: 0 GB. Crescimento possivel por autoextend/maxsize: 0 GB.</div>
+  </div>
+  <div class="panel">
+    <h2>Capacidade de Tablespaces</h2>
+    <p class="note">Uso efetivo considera AUTOEXTEND/MAXSIZE. Uma tablespace pode estar alta no tamanho atual, mas saudavel se ainda puder crescer com seguranca no filesystem.</p>
+    <div class="tablespace-chart">
+      <div class="ts-row">
+        <div class="ts-name">WMS_HIS</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 93.74%</span><span class="bar-track"><span class="bar-used" style="display:block;width:93.74%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 51.32%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:51.32%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>9.76 GB</strong><br>Tamanho: 156.04 GB | Max: 285.00 GB<br>Livre efetivo: <strong>138.72 GB</strong> | Autoextend: 9/9</div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-name">SYSAUX</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 71.31%</span><span class="bar-track"><span class="bar-used" style="display:block;width:71.31%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 36.41%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:36.41%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>7.03 GB</strong><br>Tamanho: 24.51 GB | Max: 48.00 GB<br>Livre efetivo: <strong>30.52 GB</strong> | Autoextend: 2/2</div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-name">WMS_TAB</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 79.89%</span><span class="bar-track"><span class="bar-used" style="display:block;width:79.89%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 6.58%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:6.58%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>2.12 GB</strong><br>Tamanho: 10.55 GB | Max: 128.00 GB<br>Livre efetivo: <strong>119.57 GB</strong> | Autoextend: 4/4</div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-name">WMS_IND</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 87.28%</span><span class="bar-track"><span class="bar-used" style="display:block;width:87.28%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 5.06%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:5.06%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>0.94 GB</strong><br>Tamanho: 7.42 GB | Max: 128.00 GB<br>Livre efetivo: <strong>121.52 GB</strong> | Autoextend: 4/4</div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-name">UNDOTBS1</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 7.67%</span><span class="bar-track"><span class="bar-used" style="display:block;width:7.67%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 4.29%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:4.29%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>16.53 GB</strong><br>Tamanho: 17.91 GB | Max: 32.00 GB<br>Livre efetivo: <strong>30.63 GB</strong> | Autoextend: 1/1</div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-name">SYSTEM</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 31.17%</span><span class="bar-track"><span class="bar-used" style="display:block;width:31.17%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 2.27%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:2.27%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>2.00 GB</strong><br>Tamanho: 2.91 GB | Max: 40.00 GB<br>Livre efetivo: <strong>39.09 GB</strong> | Autoextend: 2/2</div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-name">USERS</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 46.16%</span><span class="bar-track"><span class="bar-used" style="display:block;width:46.16%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 0.15%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:0.15%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>0.06 GB</strong><br>Tamanho: 0.10 GB | Max: 32.00 GB<br>Livre efetivo: <strong>31.95 GB</strong> | Autoextend: 1/1</div>
+      </div>
+      <div class="ts-row">
+        <div class="ts-name">STATSPACK</div>
+        <div class="ts-bars">
+          <div><span class="bar-label">Atual 1.00%</span><span class="bar-track"><span class="bar-used" style="display:block;width:1.00%;"></span></span></div>
+          <div style="margin-top:5px;"><span class="bar-label">Efetivo 0.00%</span><span class="bar-track"><span class="bar-effective" style="display:block;width:0.00%;"></span></span></div>
+        </div>
+        <div class="ts-meta">Livre atual: <strong>0.39 GB</strong><br>Tamanho: 0.39 GB | Max: 128.00 GB<br>Livre efetivo: <strong>128.00 GB</strong> | Autoextend: 4/4</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Fragmentacao de Tablespaces</h2>
+    <p class="note">Baseado em DBA_FREE_SPACE: quanto menor o maior bloco livre em relacao ao espaco livre total, maior a fragmentacao. Em tablespaces LMT/ASSM, validar padrao de extents, autoextend, crescimento e tipo de carga antes de qualquer acao.</p>
+    <table>
+      <tr><th>Tablespace</th><th>Extents Livres</th><th>Livre Total GB</th><th>Maior Bloco Livre GB</th><th>Fragmentacao</th><th>Risco</th></tr>
+      <tr><td colspan="6">Coleta de fragmentacao de tablespaces nao disponivel nesta execucao.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>ASH/AWR Light Sem Snapshot</h2>
+    <p class="note">Leitura leve usando views dinamicas atuais. Nao substitui AWR/ASH oficial, mas ajuda a apontar esperas, sessoes ativas e SQLs com muitos child cursors.</p>
+    <h3>Top Wait Events</h3>
+    <table>
+      <tr><th>Rank</th><th>Evento</th><th>Classe</th><th>Total Waits</th><th>Tempo Esperado(s)</th><th>Media(s)</th></tr>
+      <tr><td colspan="6">Coleta de wait events nao disponivel nesta execucao.</td></tr>
+    </table>
+    <h3>Sessoes Ativas Por Modulo/Evento</h3>
+    <table>
+      <tr><th>Usuario</th><th>Modulo</th><th>Evento</th><th>Classe</th><th>Sessoes</th></tr>
+      <tr><td colspan="5">Nenhuma sessao ativa agrupada no momento da coleta ou evidencia indisponivel.</td></tr>
+    </table>
+    <h3>SQLs Com Muitos Child Cursors</h3>
+    <table>
+      <tr><th>SQL ID</th><th>Child Cursors</th><th>Execucoes</th><th>Buffer/Exec</th><th>Elapsed/Exec(s)</th><th>Leitura</th></tr>
+      <tr><td colspan="6">Nenhum SQL com excesso de child cursors foi listado.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Saude de Estatisticas</h2>
+    <p class="note">Lista tabelas e indices com estatisticas ausentes, antigas ou stale. Validar janela, volatilidade e politica de DBMS_STATS antes de coletar.</p>
+    <h3>Tabelas Com Estatisticas Pendentes</h3>
+    <table>
+      <tr><th>Owner</th><th>Tabela</th><th>Last Analyzed</th><th>Stale</th><th>Rows</th><th>MB</th><th>Acao</th></tr>
+      <tr><td colspan="7">Nenhuma tabela com estatistica pendente foi listada.</td></tr>
+    </table>
+    <h3>Indices Com Estatisticas Pendentes</h3>
+    <table>
+      <tr><th>Owner</th><th>Indice</th><th>Tabela</th><th>Last Analyzed</th><th>Stale</th><th>MB</th><th>Acao</th></tr>
+      <tr><td colspan="7">Nenhum indice com estatistica pendente foi listado.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Crescimento e Distribuicao de Segmentos</h2>
+    <p class="note">Visao de consumo por schema e maiores segmentos para orientar capacidade, particionamento, limpeza e arquivamento.</p>
+    <h3>Top Schemas Por Tamanho</h3>
+    <table>
+      <tr><th>Rank</th><th>Schema</th><th>Tamanho GB</th><th>% do Total</th><th>Grafico</th></tr>
+      <tr><td colspan="5">Coleta de tamanho por schema nao disponivel.</td></tr>
+    </table>
+    <h3>Maiores Segmentos</h3>
+    <table>
+      <tr><th>Rank</th><th>Owner</th><th>Segmento</th><th>Tipo</th><th>Tablespace</th><th>GB</th></tr>
+      <tr><td colspan="6">Coleta de maiores segmentos nao disponivel.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Priority Findings</h2>
+    <table>
+      <tr><th>Severidade</th><th>Check</th><th>Resumo</th><th>Runbook</th></tr>
+      <tr>
+        <td><span class="badge warning">WARNING</span></td>
+        <td>profile_security</td>
+        <td>11 risky profile settings detected for profile(s): ORA_STIG_PROFILE, GSM_PROF, HORUS_PROFILE, DEFAULT. See Profiles e Seguranca for exact parameters and approved command drafts.</td>
+        <td>review_profile</td>
+      </tr>
+      <tr>
+        <td><span class="badge info">INFO</span></td>
+        <td>index_candidates</td>
+        <td>15 SQL plan entries with frequent FULL TABLE ACCESS were detected for DBA review. 10 CREATE INDEX draft(s) were generated only where predicate columns could be inferred.</td>
+        <td>review_index_candidates</td>
+      </tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Comandos Sugeridos Para Aprovacao</h2>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_1 ON MUNDIAL.INV_UA_UAS (UA_REF_EXT) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_ORD_CO_CUSTOMER__2 ON MUNDIAL.ORD_CO_CUSTOMER_ORDERS (CO_STATUS_VALUE) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_3 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_ORD_CO_CUSTOMER__4 ON MUNDIAL.ORD_CO_CUSTOMER_ORDERS (CO_STATUS_VALUE) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_5 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_MND_WAL_WAV_LOAD_6 ON MUNDIAL.MND_WAL_WAV_LOAD (WAL_DT_LAST_UPDATE) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_HOST_TKD_H_TASK__7 ON MUNDIAL.HOST_TKD_H_TASK_DETAIL (TKD_LAST_UPDATE) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_8 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_9 ON MUNDIAL.INV_UA_UAS (UA_BARCODE, UA_REF_EXT) ONLINE;</pre>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">-- SUGERIDO APOS VALIDACAO DBA
+CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_10 ON MUNDIAL.INV_UA_UAS (UA_BARCODE, UA_REF_EXT) ONLINE;</pre>
+  </div>
+  <div class="panel">
+    <h2>Checklist de Aprovacao DBA</h2>
+    <ul class="checklist">
+      <li>Backup RMAN/Data Pump valido confirmado antes da mudanca.</li>
+      <li>Janela operacional aprovada para comandos DDL ou recompilacao.</li>
+      <li>Impacto em DML, locks, aplicacao e integracoes revisado.</li>
+      <li>Plano de rollback definido quando aplicavel.</li>
+      <li>Evidencias antes/depois registradas no chamado.</li>
+      <li>Arquivo SQL de sugestoes revisado pelo analista antes de qualquer execucao.</li>
+    </ul>
+    <p class="note">Arquivo SQL gerado para analise: <strong>output/latest/suggested_commands.sql</strong>. Ele e enviado em e-mail separado somente para o analista configurado em EMAIL_ANALISTA.</p>
+  </div>
+  <div class="panel">
+    <h2>Top SQL por Custo</h2>
+    <table>
+      <tr><th>Tipo</th><th>Rank</th><th>SQL ID</th><th>Exec</th><th>Elapsed(s)</th><th>CPU(s)</th><th>Buffers</th><th>Schema</th></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>1</td><td>6gxvgyb9jnq8s</td><td>1216465</td><td>789341.73</td><td>778385.36</td><td>3559196118</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">Begin PKG_HOST_ACHE_INTERFACE.SHIPMENT_FOR_DELETE(:v0, :v1, :v2); End;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>2</td><td>atxpm3n1y1j7x</td><td>104123</td><td>562809.22</td><td>508958.14</td><td>1127778513</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>3</td><td>2sar6hj2hwuv4</td><td>119949</td><td>548866.63</td><td>540828.32</td><td>414141652</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">BEGIN PKG_ORD_CO_ANALYZER_MND.JOB_ORD_CO_UPDATE; COMMIT; END;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>4</td><td>4c1vsw3vyu7ry</td><td>1218212669</td><td>334384.74</td><td>99185.65</td><td>138942</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">begin PKG_PRT_PRINT.LABEL_GetPendingFile(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>5</td><td>akpgpk9197gjr</td><td>38445</td><td>306622.80</td><td>262235.49</td><td>3438760588</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">SELECT &quot;p&quot;.&quot;PKL_ID&quot;, &quot;p&quot;.&quot;PKL_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_ASIGNED_DATE&quot;, &quot;p&quot;.&quot;PKL_DT_COMPLETION&quot;, &quot;p&quot;.&quot;PKL_DT_CREATION&quot;, &quot;p&quot;.&quot;PKL_DESTINATION_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_DETAILS&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_CHANGE&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_STATUS_CHANGE&quot;, &quot;p&quot;.&quot;PKL_POS_ID&quot;, &quot;p&quot;.&quot;PKL_PRIORITY&quot;, &quot;p&quot;.&quot;PKL_SEQUENCE&quot;, &quot;p&quot;.&quot;PKL_STATUS_VALUE&quot;, &quot;p&quot;.&quot;PKL_US_ID&quot;, &quot;p&quot;.&quot;PKL_WAV_ID&quot;, &quot;p&quot;.&quot;MND_TOTE_ID&quot;, &quot;t&quot;.&quot;PLD_ID&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_CHANGE&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_STATUS_CHANGE&quot;, &quot;t&quot;.&quot;PLD_CO_ID&quot;, &quot;t&quot;.&quot;PLD_COL_ID&quot;, &quot;t&quot;.&quot;PLD_QTY_PICKED&quot;, &quot;t&quot;.&quot;PLD_PKL_ID</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>6</td><td>1n2utrc630pqt</td><td>367942</td><td>261742.70</td><td>256695.76</td><td>3277081577</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">begin PKG_SRT_DISPATCH_MUNDIAL.LABEL_INFORMATION(P_SRT_ID=&gt;:P_SRT_ID, P_PAID=&gt;:P_PAID, P_INDUCTION=&gt;:P_INDUCTION, P_BARCODE=&gt;:P_BARCODE, P_BARCODE_2=&gt;:P_BARCODE_2, P_BARCODE_3=&gt;:P_BARCODE_3, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>7</td><td>292hdvad670nj</td><td>1223590910</td><td>258794.47</td><td>53237.25</td><td>373</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">begin PKG_PRT_PRINT.LABEL_GetPendingPrint(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>8</td><td>97zsr32cz5wj1</td><td>412389</td><td>176971.05</td><td>174194.89</td><td>1622491863</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">Begin PKG_HOST_ACHE_INTERFACE.TASK_NOT_CREATED(:v0, :v1, :v2, :v3, :v4, :v5); End;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>9</td><td>fadn7uxz06nmb</td><td>72</td><td>142868.32</td><td>127766.95</td><td>1591771197</td><td>BACKUP</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell"> BEGIN    SYS.KUPW$WORKER.MAIN('SYS_EXPORT_FULL_02', 'BACKUP', 0);  END;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>10</td><td>1avsjakmb2gz8</td><td>277578244</td><td>115806.67</td><td>40971.17</td><td>885995446</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">begin PKG_PTL_DRV.TAG_LoadNext(P_GATEWAY=&gt;:P_GATEWAY, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>1</td><td>8yhzku5uv3fu9</td><td>25051</td><td>17145.42</td><td>16879.35</td><td>4112574308</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">SELECT COUNT(*) FROM INV_UA UA JOIN INV_IUA IUA ON UA.UA_ID = IUA.IUA_UA_ID AND UA.UA_REF_EXT LIKE 'REPLENISH' AND UA.UA_BARCODE NOT LIKE '%?%' AND (UA.UA_BARCODE = :B1 OR IUA.IUA_BARCODE = :B1 )</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>2</td><td>cjdsg45pzk0jg</td><td>104124</td><td>66701.44</td><td>65699.70</td><td>3789869970</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>3</td><td>6gxvgyb9jnq8s</td><td>1216465</td><td>789341.73</td><td>778385.36</td><td>3559196118</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">Begin PKG_HOST_ACHE_INTERFACE.SHIPMENT_FOR_DELETE(:v0, :v1, :v2); End;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>4</td><td>akpgpk9197gjr</td><td>38445</td><td>306624.55</td><td>262236.50</td><td>3438771024</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">SELECT &quot;p&quot;.&quot;PKL_ID&quot;, &quot;p&quot;.&quot;PKL_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_ASIGNED_DATE&quot;, &quot;p&quot;.&quot;PKL_DT_COMPLETION&quot;, &quot;p&quot;.&quot;PKL_DT_CREATION&quot;, &quot;p&quot;.&quot;PKL_DESTINATION_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_DETAILS&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_CHANGE&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_STATUS_CHANGE&quot;, &quot;p&quot;.&quot;PKL_POS_ID&quot;, &quot;p&quot;.&quot;PKL_PRIORITY&quot;, &quot;p&quot;.&quot;PKL_SEQUENCE&quot;, &quot;p&quot;.&quot;PKL_STATUS_VALUE&quot;, &quot;p&quot;.&quot;PKL_US_ID&quot;, &quot;p&quot;.&quot;PKL_WAV_ID&quot;, &quot;p&quot;.&quot;MND_TOTE_ID&quot;, &quot;t&quot;.&quot;PLD_ID&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_CHANGE&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_STATUS_CHANGE&quot;, &quot;t&quot;.&quot;PLD_CO_ID&quot;, &quot;t&quot;.&quot;PLD_COL_ID&quot;, &quot;t&quot;.&quot;PLD_QTY_PICKED&quot;, &quot;t&quot;.&quot;PLD_PKL_ID</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>5</td><td>2wkx5bf7g6ya8</td><td>26138</td><td>33816.44</td><td>33148.52</td><td>3438117943</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">BEGIN MND_WEB_STOCK.MNDAdjustInventory_Search( :A,:B,:C,:D,:E); END;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>6</td><td>1n2utrc630pqt</td><td>367942</td><td>261742.70</td><td>256695.76</td><td>3277081577</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">begin PKG_SRT_DISPATCH_MUNDIAL.LABEL_INFORMATION(P_SRT_ID=&gt;:P_SRT_ID, P_PAID=&gt;:P_PAID, P_INDUCTION=&gt;:P_INDUCTION, P_BARCODE=&gt;:P_BARCODE, P_BARCODE_2=&gt;:P_BARCODE_2, P_BARCODE_3=&gt;:P_BARCODE_3, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>7</td><td>d9p6zn3ccksvf</td><td>16397</td><td>43605.42</td><td>39800.24</td><td>3237309281</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">DELETE FROM MND_WAL_WAV_LOAD WHERE WAL_LOADID IN ( SELECT WAL_LOADID FROM MND_WAL_WAV_LOAD WHERE 1 = 1 AND WAL_LOADID NOT IN (SELECT CO.CO_TP_LOADID FROM MND_ORD_CO CO) UNION ALL SELECT WAL_LOADID FROM MND_WAL_WAV_LOAD WHERE WAL_LOADID IN (SELECT CO.CO_TP_LOADID FROM MND_ORD_CO CO WHERE CO_TP_LOADID IN (SELECT CO_TP_LOADID FROM (SELECT CO_TP_LOADID, COUNT(*) FROM ( SELECT CO.CO_TP_LOADID, CO.CO_STATUS_VALUE, COUNT(*) QTD FROM MND_ORD_CO CO GROUP BY CO.CO_TP_LOADID, CO.CO_STATUS_VALUE) GROUP BY C</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>8</td><td>786hu3f6nkdw8</td><td>279256</td><td>109823.59</td><td>103093.20</td><td>3204331817</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">Begin WMS_WEB.WEB_COMMAND(:v0, :v1, :v2, :v3); End;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>9</td><td>dc5x72yw6m3gu</td><td>2603</td><td>83836.58</td><td>76524.83</td><td>3085291919</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>10</td><td>9n6ywz9qtg5my</td><td>144</td><td>79280.42</td><td>76833.89</td><td>2812302042</td><td>MUNDIAL</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">SQL</div><div class="detail-text sql-cell">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+    </table>
+    <p class="note">Recomendacao: analisar plano de execucao/AWR antes de qualquer alteracao. Alto custo nao implica automaticamente criacao de indice.</p>
+  </div>
+  <div class="panel">
+    <h2>Melhorias Recomendadas Para Queries</h2>
+    <p class="note">As analises abaixo ja foram executadas pelo coletor. O relatorio mostra somente evidencias e melhorias sugeridas, sem pedir execucao manual de SELECT.</p>
+    <table>
+      <tr><th>Severidade</th><th>Categoria</th><th>SQL ID</th><th>Schema</th><th>Evidencia Coletada</th><th>Melhoria Recomendada</th></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>6gxvgyb9jnq8s</td><td>MUNDIAL</td><td>Elapsed total 789341.73s, execucoes 1216465, avg .6489s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">Begin PKG_HOST_ACHE_INTERFACE.SHIPMENT_FOR_DELETE(:v0, :v1, :v2); End;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>atxpm3n1y1j7x</td><td>MUNDIAL</td><td>Elapsed total 562815.62s, execucoes 104124, avg 5.4052s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_st</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>2sar6hj2hwuv4</td><td>MUNDIAL</td><td>Elapsed total 548866.63s, execucoes 119949, avg 4.5758s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">BEGIN PKG_ORD_CO_ANALYZER_MND.JOB_ORD_CO_UPDATE; COMMIT; END;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>4c1vsw3vyu7ry</td><td>MUNDIAL</td><td>Elapsed total 334385.42s, execucoes 1218214933, avg .0003s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">begin PKG_PRT_PRINT.LABEL_GetPendingFile(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>1n2utrc630pqt</td><td>MUNDIAL</td><td>Elapsed total 261745.89s, execucoes 367946, avg .7114s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">begin PKG_SRT_DISPATCH_MUNDIAL.LABEL_INFORMATION(P_SRT_ID=&gt;:P_SRT_ID, P_PAID=&gt;:P_PAID, P_INDUCTION=&gt;:P_INDUCTION, P_BARCODE=&gt;:P_BARCODE, P_BARCODE_2=&gt;:P_BARCODE_2, P_BARCODE_3=&gt;:P_BARCODE_3, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>292hdvad670nj</td><td>MUNDIAL</td><td>Elapsed total 258795s, execucoes 1223593204, avg .0002s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">begin PKG_PRT_PRINT.LABEL_GetPendingPrint(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>97zsr32cz5wj1</td><td>MUNDIAL</td><td>Elapsed total 176972s, execucoes 412391, avg .4291s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">Begin PKG_HOST_ACHE_INTERFACE.TASK_NOT_CREATED(:v0, :v1, :v2, :v3, :v4, :v5); End;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>fadn7uxz06nmb</td><td>BACKUP</td><td>Elapsed total 142868.32s, execucoes 72, avg 1984.2822s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell"> BEGIN    SYS.KUPW$WORKER.MAIN('SYS_EXPORT_FULL_02', 'BACKUP', 0);  END;</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>3makqxt08du2d</td><td>MUNDIAL</td><td>Buffer gets por execucao 8599326.75, execucoes 8, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT COW_ROMANEIO_ID, COW_CO_ID, COW_STATUS_DESCR,     coW_doca,coW_chute,COW_DATA_RECEPCAO,COW_DATA_INICIO,COW_DATA_FIN,     COW_CRACHA, COW_ONDA,COW_PRIORITY, COW_STATUS     FROM ORD_CO_ROMANEIOS_HIST_VIEW COW WHERE 1=1</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>ff2h9933r9ara</td><td>MUNDIAL</td><td>Buffer gets por execucao 2778384.89, execucoes 9, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">select * from (SELECT  stk_owner,stk_ua,stk_iua,stk_itm_id,stk_itm_desc,stk_itm_initials,stk_lote,stk_pos_id,stk_qty_init,stk_qty_default,stk_qty_un,stk_qty_cx,stk_qty_reser_un,stk_qty_reser_cx,stk_iua_channel,stk_ua_channel,stk_barcode,stk_type_value,stk_status_value,stk_obs,stk_reception_date,stk_</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>9x140va59b49y</td><td>MUNDIAL</td><td>Buffer gets por execucao 2764423.51, execucoes 413, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT * FROM MND_EXP_MONITOR</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>44gupdrb9s0xt</td><td>MUNDIAL</td><td>Buffer gets por execucao 449615, execucoes 1, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT CO.CO_wave fco_ONDA,        wav.wav_creation_date fco_DATA_CRIACAO,        wav.wav_dt_last_status_change fco_DATA_FINALIZACAO,        co.CO_tp_loadid fco_CARGA,        co.CO_tp_carrier fco_CO_tp_transportadora,        co.CO_cust_add_region fco_co_estado,        co.CO_chute fco_chute,        c</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>cghmjrjmptwjt</td><td>MUNDIAL</td><td>Buffer gets por execucao 426294, execucoes 1, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT CO.CO_wave fco_ONDA,        wav.wav_creation_date fco_DATA_CRIACAO,        wav.wav_dt_last_status_change fco_DATA_FINALIZACAO,        co.CO_tp_loadid fco_CARGA,        co.CO_tp_carrier fco_CO_tp_transportadora,        co.CO_cust_add_region fco_co_estado,        co.CO_chute fco_chute,        c</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>0mptzr70nuxbk</td><td>MUNDIAL</td><td>Buffer gets por execucao 423223.37, execucoes 217, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">select count(*) from (SELECT  null,pos_id_external,pos_status,stk_itm_id,stk_itm_txt,stk_initials,stk_meu_id,stk_lote,stk_qty,stk_barcode,stk_qty_per_box,stk_qty_box,stk_en_id,pos_num_uas,pos_capacity,stk_ua_pos_in_chanel,stk_local,stk_iua_id  FROM MND_LM_POS_ALL WHERE 1 = 1 )</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>53du2h0h4dnuf</td><td>MUNDIAL</td><td>Buffer gets por execucao 423210.54, execucoes 212, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT  null,pos_id_external,pos_status,stk_itm_id,stk_itm_txt,stk_initials,stk_meu_id,stk_lote,stk_qty,stk_barcode,stk_qty_per_box,stk_qty_box,stk_en_id,pos_num_uas,pos_capacity,stk_ua_pos_in_chanel,stk_local,stk_iua_id  FROM MND_LM_POS_ALL WHERE 1 = 1</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>6x89j6ahqk2bg</td><td>MUNDIAL</td><td>Buffer gets por execucao 423083, execucoes 1, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT fco_co_ext_ref,fco_co_ext_ref,                        fco_col_id,        fco_col_position,        fco_itm_id,        fco_itm_desc,        fco_itm_initials,        fco_col_lote,        fco_col_qty,        fco_col_qty_reser,        fco_col_qty_picked,        fco_qty_std,        fco_cx_requested</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>3makqxt08du2d</td><td>MUNDIAL</td><td>Elapsed medio 69.7787s, execucoes 8, CPU total 546.59s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT COW_ROMANEIO_ID, COW_CO_ID, COW_STATUS_DESCR,     coW_doca,coW_chute,COW_DATA_RECEPCAO,COW_DATA_INICIO,COW_DATA_FIN,     COW_CRACHA, COW_ONDA,COW_PRIORITY, COW_STATUS     FROM ORD_CO_ROMANEIOS_HIST_VIEW COW WHERE 1=1</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>9x140va59b49y</td><td>MUNDIAL</td><td>Elapsed medio 30.5606s, execucoes 413, CPU total 11438.94s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT * FROM MND_EXP_MONITOR</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>ff2h9933r9ara</td><td>MUNDIAL</td><td>Elapsed medio 27.5506s, execucoes 9, CPU total 243.72s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">select * from (SELECT  stk_owner,stk_ua,stk_iua,stk_itm_id,stk_itm_desc,stk_itm_initials,stk_lote,stk_pos_id,stk_qty_init,stk_qty_default,stk_qty_un,stk_qty_cx,stk_qty_reser_un,stk_qty_reser_cx,stk_iua_channel,stk_ua_channel,stk_barcode,stk_type_value,stk_status_value,stk_obs,stk_reception_date,stk_</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>068f6s4qskvkb</td><td>BACKUP</td><td>Elapsed medio 18.2776s, execucoes 1, CPU total 17.95s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">CREATE TABLE &quot;BACKUP&quot;.&quot;ET$0177CD350001&quot;     ( &quot;CO_ID&quot;,   &quot;CO_EXT_REF&quot;,   &quot;CO_TYPE&quot;,   &quot;CO_STATUS_VALUE&quot;,   &quot;CO_TYPE_VALUE&quot;,   &quot;CO_PRIORITY&quot;,   &quot;CO_RECEPTION_DATE&quot;,   &quot;CO_DATE&quot;,   &quot;CO_INIT_DATE&quot;,   &quot;CO_CLIENT_ID&quot;,   &quot;CO_CLIENT_DESCR&quot;,   &quot;CO_CARRIER_ID&quot;,   &quot;CO_OWNER_ID&quot;,   &quot;CO_COMMENT_1&quot;,   &quot;CO_COMMEN</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>0sz178anc7jrp</td><td>BACKUP</td><td>Elapsed medio 18.1518s, execucoes 1, CPU total 17.88s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">CREATE TABLE &quot;BACKUP&quot;.&quot;ET$010455A00001&quot;     ( &quot;CO_ID&quot;,   &quot;CO_EXT_REF&quot;,   &quot;CO_TYPE&quot;,   &quot;CO_STATUS_VALUE&quot;,   &quot;CO_TYPE_VALUE&quot;,   &quot;CO_PRIORITY&quot;,   &quot;CO_RECEPTION_DATE&quot;,   &quot;CO_DATE&quot;,   &quot;CO_INIT_DATE&quot;,   &quot;CO_CLIENT_ID&quot;,   &quot;CO_CLIENT_DESCR&quot;,   &quot;CO_CARRIER_ID&quot;,   &quot;CO_OWNER_ID&quot;,   &quot;CO_COMMENT_1&quot;,   &quot;CO_COMMEN</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>crdg38y04qtak</td><td>BACKUP</td><td>Elapsed medio 17.6848s, execucoes 1, CPU total 17.42s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">CREATE TABLE &quot;BACKUP&quot;.&quot;ET$014092ED0001&quot;     ( &quot;CO_ID&quot;,   &quot;CO_EXT_REF&quot;,   &quot;CO_TYPE&quot;,   &quot;CO_STATUS_VALUE&quot;,   &quot;CO_TYPE_VALUE&quot;,   &quot;CO_PRIORITY&quot;,   &quot;CO_RECEPTION_DATE&quot;,   &quot;CO_DATE&quot;,   &quot;CO_INIT_DATE&quot;,   &quot;CO_CLIENT_ID&quot;,   &quot;CO_CLIENT_DESCR&quot;,   &quot;CO_CARRIER_ID&quot;,   &quot;CO_OWNER_ID&quot;,   &quot;CO_COMMENT_1&quot;,   &quot;CO_COMMEN</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>cy2tjcz8tv8zd</td><td>BACKUP</td><td>Elapsed medio 16.8906s, execucoes 1, CPU total 16.19s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT /*+all_rows*/ SYS_XMLGEN(VALUE(KU$), XMLFORMAT.createFormat2('TABLE_T', '7')), KU$.OBJ_NUM ,KU$.ANC_OBJ.NAME ,KU$.ANC_OBJ.OWNER_NAME ,KU$.ANC_OBJ.TYPE_NAME ,KU$.BASE_OBJ.NAME ,KU$.BASE_OBJ.OWNER_NAME ,KU$.BASE_OBJ.TYPE_NAME ,KU$.SPARE1 ,KU$.XMLSCHEMACOLS ,KU$.SCHEMA_OBJ.NAME ,KU$.SCHEMA_OBJ.N</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>4agxk3g8am9p1</td><td>BACKUP</td><td>Elapsed medio 16.7788s, execucoes 1, CPU total 16.3s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT /*+all_rows*/ SYS_XMLGEN(VALUE(KU$), XMLFORMAT.createFormat2('TABLE_T', '7')), KU$.OBJ_NUM ,KU$.ANC_OBJ.NAME ,KU$.ANC_OBJ.OWNER_NAME ,KU$.ANC_OBJ.TYPE_NAME ,KU$.BASE_OBJ.NAME ,KU$.BASE_OBJ.OWNER_NAME ,KU$.BASE_OBJ.TYPE_NAME ,KU$.SPARE1 ,KU$.XMLSCHEMACOLS ,KU$.SCHEMA_OBJ.NAME ,KU$.SCHEMA_OBJ.N</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>292hdvad670nj</td><td>MUNDIAL</td><td>Execucoes 1223593549, elapsed total 258795.08s, buffer gets 373</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">begin PKG_PRT_PRINT.LABEL_GetPendingPrint(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>4c1vsw3vyu7ry</td><td>MUNDIAL</td><td>Execucoes 1218215308, elapsed total 334385.54s, buffer gets 138952</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">begin PKG_PRT_PRINT.LABEL_GetPendingFile(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>1avsjakmb2gz8</td><td>MUNDIAL</td><td>Execucoes 277578898, elapsed total 115806.95s, buffer gets 885997396</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">begin PKG_PTL_DRV.TAG_LoadNext(P_GATEWAY=&gt;:P_GATEWAY, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>cf4qrqpq1nzq2</td><td>MUNDIAL</td><td>Execucoes 143338427, elapsed total 37918.83s, buffer gets 930790593</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT BMT_BOX_QTY FROM ( SELECT BMT.BMT_BOX_QTY FROM INV_BMT_BATCH_MASTER BMT WHERE BMT.BMT_ITM_ID = :B3 AND BMT.BMT_OWNER_ID = :B2 AND ((BMT.BMT_LOTE = :B1 ) OR (:B1 IS NULL)) ORDER BY BMT_DT_CREATED DESC) WHERE ROWNUM &lt; 2</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>6f6nskzzupyzy</td><td>MUNDIAL</td><td>Execucoes 95699617, elapsed total 1795.57s, buffer gets 146654664</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT GEN_TRL.TRL_USER, GEN_TRL.TRL_MACHINE FROM GEN_TRL WHERE ROWNUM = 1</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>1acbgn8ksb7gh</td><td>MUNDIAL</td><td>Execucoes 67184013, elapsed total 6074.92s, buffer gets 686005687</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="detail-row"><td colspan="6"><div class="detail-title">Amostra SQL</div><div class="detail-text sql-cell">SELECT SUM(RSV.RSV_QTY_PICKED) FROM PICK_RSV RSV WHERE RSV_PLD_ID IN (SELECT PLD_ID FROM PICK_PLD PLD JOIN PICK_PKL PKL ON PKL_ID = PLD_PKL_ID AND PKL.PKL_ARE_ID = :B1 WHERE PLD.PLD_COL_ID = :B2 )</div></td></tr>
+    </table>
+    <p class="note">Categorias: PLSQL_COST, HIGH_BUFFER_PER_EXEC, HIGH_ELAPSED_PER_EXEC, HIGH_EXECUTIONS, FULL_SCAN_REVIEW e MULTIPLE_CHILD_CURSORS.</p>
+  </div>
+  <div class="panel">
+    <h2>Revisao de Indices</h2>
+    <p class="note">O agente ja verificou v$sql_plan/v$sql e lista objetos com FULL TABLE ACCESS frequente. Isto e uma recomendacao de revisao, nao ordem automatica de CREATE INDEX.</p>
+    <table>
+      <colgroup>
+        <col style="width:6%;">
+        <col style="width:10%;">
+        <col style="width:20%;">
+        <col style="width:13%;">
+        <col style="width:12%;">
+        <col style="width:10%;">
+        <col style="width:15%;">
+        <col style="width:14%;">
+      </colgroup>
+      <tr><th>Rank</th><th>Owner</th><th>Objeto</th><th>Operacao</th><th>SQL ID</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th></tr>
+      <tr><td>1</td><td>MUNDIAL</td><td class="object-name" title="INV_IUA_ITEMS_IN_UA">INV_IUA_ITEMS_IN_UA</td><td>TABLE ACCESS FULL</td><td>8yhzku5uv3fu9</td><td>31949</td><td>4112738476</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>2</td><td>MUNDIAL</td><td class="object-name" title="INV_UA_UAS">INV_UA_UAS</td><td>TABLE ACCESS FULL</td><td>8yhzku5uv3fu9</td><td>31949</td><td>4112738476</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>3</td><td>MUNDIAL</td><td class="object-name" title="PICK_RSV_RESERVATIONS">PICK_RSV_RESERVATIONS</td><td>TABLE ACCESS FULL</td><td>akpgpk9197gjr</td><td>38445</td><td>3438862823</td><td>1648985</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>4</td><td>MUNDIAL</td><td class="object-name" title="PICK_PKL_PICKING_LISTS">PICK_PKL_PICKING_LISTS</td><td>TABLE ACCESS FULL</td><td>akpgpk9197gjr</td><td>38445</td><td>3438862823</td><td>1648985</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>5</td><td>MUNDIAL</td><td class="object-name" title="PICK_PLD_PICK_LIST_DETAIL">PICK_PLD_PICK_LIST_DETAIL</td><td>TABLE ACCESS FULL</td><td>akpgpk9197gjr</td><td>38445</td><td>3438862823</td><td>1648985</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>6</td><td>MUNDIAL</td><td class="object-name" title="ORD_CO_CUSTOMER_ORDERS">ORD_CO_CUSTOMER_ORDERS</td><td>TABLE ACCESS FULL</td><td>d9p6zn3ccksvf</td><td>16397</td><td>3237309281</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>7</td><td>MUNDIAL</td><td class="object-name" title="MND_WAL_WAV_LOAD">MND_WAL_WAV_LOAD</td><td>TABLE ACCESS FULL</td><td>d9p6zn3ccksvf</td><td>16397</td><td>3237309281</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>8</td><td>MUNDIAL</td><td class="object-name" title="ORD_CO_CUSTOMER_ORDERS">ORD_CO_CUSTOMER_ORDERS</td><td>TABLE ACCESS FULL</td><td>cp7cmq49j9qrg</td><td>16614</td><td>1309605188</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>9</td><td>MUNDIAL</td><td class="object-name" title="INV_ITM_ITEM_MASTER">INV_ITM_ITEM_MASTER</td><td>TABLE ACCESS FULL</td><td>1x8akybghqv6m</td><td>4478</td><td>1288816671</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>10</td><td>MUNDIAL</td><td class="object-name" title="PRT_LBL_H_LABEL_DATA">PRT_LBL_H_LABEL_DATA</td><td>TABLE ACCESS FULL</td><td>1x8akybghqv6m</td><td>4478</td><td>1288816671</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>11</td><td>MUNDIAL</td><td class="object-name" title="ORD_WAV_WAVES">ORD_WAV_WAVES</td><td>TABLE ACCESS FULL</td><td>9x140va59b49y</td><td>413</td><td>1141706908</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>12</td><td>MUNDIAL</td><td class="object-name" title="ORD_CO_CUSTOMER_ORDERS">ORD_CO_CUSTOMER_ORDERS</td><td>TABLE ACCESS FULL</td><td>9y8uzx01wbn93</td><td>12813</td><td>1015867611</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>13</td><td>MUNDIAL</td><td class="object-name" title="ORD_CO_CUSTOMER_ORDERS">ORD_CO_CUSTOMER_ORDERS</td><td>TABLE ACCESS FULL</td><td>cff05famb0aqd</td><td>16161</td><td>1009742831</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>14</td><td>MUNDIAL</td><td class="object-name" title="MND_WAL_WAV_LOAD">MND_WAL_WAV_LOAD</td><td>TABLE ACCESS FULL</td><td>cff05famb0aqd</td><td>16161</td><td>1009742831</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+      <tr><td>15</td><td>MUNDIAL</td><td class="object-name" title="ORD_COE_CUSTOMER_ORDERS_EXTEND">ORD_COE_CUSTOMER_ORDERS_EXTEND</td><td>TABLE ACCESS FULL</td><td>cff05famb0aqd</td><td>16161</td><td>1009742831</td><td>0</td></tr>
+      <tr class="detail-row"><td colspan="8"><div class="detail-title">Melhoria recomendada</div><div class="detail-text">Validar seletividade dos predicados e indices existentes. Criar indice somente se o full scan nao for esperado e houver ganho sem impacto relevante em DML.</div></td></tr>
+    </table>
+    <h3>CREATE INDEX Sugerido Para Padroes Agregados</h3>
+    <p class="note">Comandos agregados por tabela/lista de colunas. O agente filtra indices validos e visiveis com a mesma lista inicial, mas a aprovacao ainda exige validar seletividade, estatisticas, indices existentes e impacto em DML.</p>
+    <table>
+      <colgroup>
+        <col style="width:6%;">
+        <col style="width:18%;">
+        <col style="width:8%;">
+        <col style="width:8%;">
+        <col style="width:14%;">
+        <col style="width:18%;">
+        <col style="width:28%;">
+      </colgroup>
+      <tr><th>Rank</th><th>Objeto</th><th>Risco</th><th>Score</th><th>SQL ID(s)</th><th>Colunas Inferidas</th><th>Evidencia</th></tr>
+      <tr><td>1</td><td class="object-name" title="MUNDIAL.INV_UA_UAS">MUNDIAL.INV_UA_UAS</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>8yhzku5uv3fu9</td><td>UA_REF_EXT</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=31949 Buffers=4113066812 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'INV_UA_UAS'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'INV_UA_UAS'
+  and column_name in ('UA_REF_EXT')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_1 ON MUNDIAL.INV_UA_UAS (UA_REF_EXT) ONLINE;</pre></td></tr>
+      <tr><td>2</td><td class="object-name" title="MUNDIAL.ORD_CO_CUSTOMER_ORDERS">MUNDIAL.ORD_CO_CUSTOMER_ORDERS</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>cp7cmq49j9qrg</td><td>CO_STATUS_VALUE</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=16614 Buffers=1309605188 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'ORD_CO_CUSTOMER_ORDERS'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'ORD_CO_CUSTOMER_ORDERS'
+  and column_name in ('CO_STATUS_VALUE')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_ORD_CO_CUSTOMER__2 ON MUNDIAL.ORD_CO_CUSTOMER_ORDERS (CO_STATUS_VALUE) ONLINE;</pre></td></tr>
+      <tr><td>3</td><td class="object-name" title="MUNDIAL.ORD_WAV_WAVES">MUNDIAL.ORD_WAV_WAVES</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>9x140va59b49y</td><td>WAV_STATUS_VALUE</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=413 Buffers=1141706908 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'ORD_WAV_WAVES'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'ORD_WAV_WAVES'
+  and column_name in ('WAV_STATUS_VALUE')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_3 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;</pre></td></tr>
+      <tr><td>4</td><td class="object-name" title="MUNDIAL.ORD_CO_CUSTOMER_ORDERS">MUNDIAL.ORD_CO_CUSTOMER_ORDERS</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>9y8uzx01wbn93</td><td>CO_STATUS_VALUE</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=12813 Buffers=1015867611 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'ORD_CO_CUSTOMER_ORDERS'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'ORD_CO_CUSTOMER_ORDERS'
+  and column_name in ('CO_STATUS_VALUE')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_ORD_CO_CUSTOMER__4 ON MUNDIAL.ORD_CO_CUSTOMER_ORDERS (CO_STATUS_VALUE) ONLINE;</pre></td></tr>
+      <tr><td>5</td><td class="object-name" title="MUNDIAL.ORD_WAV_WAVES">MUNDIAL.ORD_WAV_WAVES</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>cff05famb0aqd</td><td>WAV_STATUS_VALUE</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=16161 Buffers=1009742831 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'ORD_WAV_WAVES'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'ORD_WAV_WAVES'
+  and column_name in ('WAV_STATUS_VALUE')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_5 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;</pre></td></tr>
+      <tr><td>6</td><td class="object-name" title="MUNDIAL.MND_WAL_WAV_LOAD">MUNDIAL.MND_WAL_WAV_LOAD</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>cff05famb0aqd</td><td>WAL_DT_LAST_UPDATE</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=16161 Buffers=1009742831 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'MND_WAL_WAV_LOAD'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'MND_WAL_WAV_LOAD'
+  and column_name in ('WAL_DT_LAST_UPDATE')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_MND_WAL_WAV_LOAD_6 ON MUNDIAL.MND_WAL_WAV_LOAD (WAL_DT_LAST_UPDATE) ONLINE;</pre></td></tr>
+      <tr><td>7</td><td class="object-name" title="MUNDIAL.HOST_TKD_H_TASK_DETAIL">MUNDIAL.HOST_TKD_H_TASK_DETAIL</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>1cz92p8pwwyfa</td><td>TKD_LAST_UPDATE</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=67162 Buffers=955534466 Disk=101. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'HOST_TKD_H_TASK_DETAIL'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'HOST_TKD_H_TASK_DETAIL'
+  and column_name in ('TKD_LAST_UPDATE')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_HOST_TKD_H_TASK__7 ON MUNDIAL.HOST_TKD_H_TASK_DETAIL (TKD_LAST_UPDATE) ONLINE;</pre></td></tr>
+      <tr><td>8</td><td class="object-name" title="MUNDIAL.ORD_WAV_WAVES">MUNDIAL.ORD_WAV_WAVES</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>0u8f9rutjta39</td><td>WAV_STATUS_VALUE</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=7040 Buffers=687436106 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'ORD_WAV_WAVES'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'ORD_WAV_WAVES'
+  and column_name in ('WAV_STATUS_VALUE')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_8 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;</pre></td></tr>
+      <tr><td>9</td><td class="object-name" title="MUNDIAL.INV_UA_UAS">MUNDIAL.INV_UA_UAS</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>fbfv84um8h8x2</td><td>UA_BARCODE, UA_REF_EXT</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=3764 Buffers=612660119 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'INV_UA_UAS'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'INV_UA_UAS'
+  and column_name in ('UA_BARCODE','UA_REF_EXT')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_9 ON MUNDIAL.INV_UA_UAS (UA_BARCODE, UA_REF_EXT) ONLINE;</pre></td></tr>
+      <tr><td>10</td><td class="object-name" title="MUNDIAL.INV_UA_UAS">MUNDIAL.INV_UA_UAS</td><td><span class="badge info">REVISAO</span></td><td><strong>50</strong></td><td>ck75uhy8u3jyj</td><td>UA_BARCODE, UA_REF_EXT</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval. Exec=3751 Buffers=610544325 Disk=0. </td></tr>
+      <tr class="detail-row"><td colspan="7"><div class="detail-title">Validacao</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">select i.owner, i.index_name, i.status, i.visibility,
+       listagg(ic.column_name, ', ') within group (order by ic.column_position) columns
+from dba_indexes i
+join dba_ind_columns ic
+  on ic.index_owner = i.owner
+ and ic.index_name = i.index_name
+ and ic.table_owner = i.table_owner
+ and ic.table_name = i.table_name
+where i.table_owner = 'MUNDIAL'
+  and i.table_name = 'INV_UA_UAS'
+group by i.owner, i.index_name, i.status, i.visibility
+order by i.index_name;
+
+select column_name, num_distinct, density, num_nulls, histogram
+from dba_tab_col_statistics
+where owner = 'MUNDIAL'
+  and table_name = 'INV_UA_UAS'
+  and column_name in ('UA_BARCODE','UA_REF_EXT')
+order by column_name;</pre><div class="detail-title">Comando SQL</div><pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:8px 0;">CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_10 ON MUNDIAL.INV_UA_UAS (UA_BARCODE, UA_REF_EXT) ONLINE;</pre></td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Profiles e Seguranca</h2>
+    <p class="note">A consulta de profiles ja foi executada pelo coletor. Esta secao mostra somente riscos detectados e comandos reais quando aplicaveis.</p>
+    <h3>Riscos Detectados em Profiles</h3>
+    <table>
+      <colgroup>
+        <col style="width:18%;">
+        <col style="width:24%;">
+        <col style="width:14%;">
+        <col style="width:44%;">
+      </colgroup>
+      <tr><th>Profile</th><th>Parametro</th><th>Valor Atual</th><th>Leitura DBRE</th></tr>
+      <tr><td>DEFAULT</td><td>FAILED_LOGIN_ATTEMPTS</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>DEFAULT</td><td>PASSWORD_LIFE_TIME</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>DEFAULT</td><td>PASSWORD_LOCK_TIME</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>DEFAULT</td><td>PASSWORD_REUSE_MAX</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>DEFAULT</td><td>PASSWORD_REUSE_TIME</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>GSM_PROF</td><td>FAILED_LOGIN_ATTEMPTS</td><td>10000000</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>HORUS_PROFILE</td><td>FAILED_LOGIN_ATTEMPTS</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>HORUS_PROFILE</td><td>PASSWORD_LIFE_TIME</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>HORUS_PROFILE</td><td>PASSWORD_REUSE_MAX</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>HORUS_PROFILE</td><td>PASSWORD_REUSE_TIME</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+      <tr><td>ORA_STIG_PROFILE</td><td>PASSWORD_LOCK_TIME</td><td>UNLIMITED</td><td class="single-line" title="Parametro fora da politica recomendada. Validar impacto antes de alterar.">Parametro fora da politica recomendada. Validar impacto antes de alterar.</td></tr>
+    </table>
+    <h3>Comandos Sugeridos Para Profiles Detectados</h3>
+    <p class="note">Comandos com nomes reais de profile. Aplicar somente apos confirmar usuarios afetados e regra de seguranca aprovada.</p>
+    <pre class="command-block" style="background:#f8fafc;color:#111827;border:1px solid #cbd5e1;padding:14px;border-radius:6px;overflow:auto;white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.45;margin:12px 0;">ALTER PROFILE DEFAULT LIMIT FAILED_LOGIN_ATTEMPTS 10;
+ALTER PROFILE DEFAULT LIMIT PASSWORD_LIFE_TIME 180;
+ALTER PROFILE DEFAULT LIMIT PASSWORD_LOCK_TIME 1;
+ALTER PROFILE DEFAULT LIMIT PASSWORD_REUSE_MAX 10;
+ALTER PROFILE DEFAULT LIMIT PASSWORD_REUSE_TIME 365;
+ALTER PROFILE GSM_PROF LIMIT FAILED_LOGIN_ATTEMPTS 10;
+ALTER PROFILE HORUS_PROFILE LIMIT FAILED_LOGIN_ATTEMPTS 10;
+ALTER PROFILE HORUS_PROFILE LIMIT PASSWORD_LIFE_TIME 180;
+ALTER PROFILE HORUS_PROFILE LIMIT PASSWORD_REUSE_MAX 10;
+ALTER PROFILE HORUS_PROFILE LIMIT PASSWORD_REUSE_TIME 365;
+ALTER PROFILE ORA_STIG_PROFILE LIMIT PASSWORD_LOCK_TIME 1;</pre>
+  </div>
+  <div class="panel">
+    <h2>Alert Log e RMAN</h2>
+    <p class="note">Alert log, RMAN e Data Pump ja foram avaliados pelo coletor. Alertas de rede/cliente, como TNS de desconexao intermitente, sao ignorados; entram somente erros ORA relevantes do servidor de banco.</p>
+    <table>
+      <colgroup>
+        <col style="width:16%;">
+        <col style="width:42%;">
+        <col style="width:42%;">
+      </colgroup>
+      <tr><th>Area</th><th>Leitura DBRE</th><th>Melhoria Esperada</th></tr>
+      <tr><td>Alert Log</td><td class="single-line" title="Somente ORA relevantes do servidor de banco sao consolidados como finding.">Somente ORA relevantes do servidor de banco sao consolidados como finding.</td><td class="single-line" title="Tratar ORA criticos recorrentes pela causa raiz antes de crescimento operacional.">Tratar ORA criticos recorrentes pela causa raiz antes de crescimento operacional.</td></tr>
+      <tr><td>RMAN</td><td class="single-line" title="Ultimo backup COMPLETED: N/A | Idade DB: 1h | Status ruins 7d: 0">Ultimo backup COMPLETED: N/A | Idade DB: 1h | Status ruins 7d: 0</td><td class="single-line" title="Manter status COMPLETED sem warnings/errors e executar RESTORE DATABASE VALIDATE periodicamente.">Manter status COMPLETED sem warnings/errors e executar RESTORE DATABASE VALIDATE periodicamente.</td></tr>
+      <tr><td>Data Pump</td><td class="single-line" title="Status do log: N/A | Ultimo valido checado: N/A | Dump: 18h | Log: 999999h | N/A">Status do log: N/A | Ultimo valido checado: N/A | Dump: 18h | Log: 999999h</td><td class="single-line" title="Manter log com mensagem de conclusao com sucesso e sem erros ORA/UDE/EXP/IMP.">Manter log com mensagem de conclusao com sucesso e sem erros ORA/UDE/EXP/IMP.</td></tr>
+    </table>
+    <h3>Detalhe RMAN Por Tipo</h3>
+    <table>
+      <tr><th>Tipo</th><th>Ultimo Fim</th><th>Status</th><th>Idade(h)</th><th>Leitura DBRE</th></tr>
+      <tr><td colspan="5">Detalhe por tipo RMAN nao disponivel nesta execucao.</td></tr>
+    </table>
+    <h3>Validacao de Restore RMAN</h3>
+    <table>
+      <tr><th>Ultimo RESTORE/VALIDATE</th><th>Status</th><th>Idade(h)</th><th>Recomendacao</th></tr>
+      <tr><td>N/A</td><td>N/A</td><td>999999</td><td>Programar RESTORE DATABASE VALIDATE periodico para confirmar recuperabilidade.</td></tr>
+    </table>
+  </div>
+  <div class="signature"><img src="https://www.slax.com.br/logos/Allied-IT-colorido.png" alt="Assinatura"></div>
+</div>
+</body>
+</html>

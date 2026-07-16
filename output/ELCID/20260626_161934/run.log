@@ -1,0 +1,4 @@
+[2026-06-26 16:19:34] Starting Oracle DBRE collection
+[2026-06-26 16:19:34] Config: config/ELCID_wmsprd.env
+[2026-06-26 16:20:00] Collection finished
+[2026-06-26 16:20:00] Output: /home/oracle/oracle-dbre-agent/output/ELCID/20260626_161934

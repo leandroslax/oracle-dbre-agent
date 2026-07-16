@@ -1,0 +1,21 @@
+[
+  {
+    "check": "profile_security",
+    "sid": "wmsprd",
+    "severity": "warning",
+    "message": "11 risky profile settings detected for profile(s): ORA_STIG_PROFILE, GSM_PROF, HORUS_PROFILE, DEFAULT. See Profiles e Seguranca for exact parameters and approved command drafts.",
+    "recommended_runbook": "review_profile",
+    "requires_approval": true,
+    "auto_execute": false
+  }
+,
+  {
+    "check": "index_candidates",
+    "sid": "wmsprd",
+    "severity": "info",
+    "message": "15 SQL plan entries with frequent FULL TABLE ACCESS were detected for DBA review. 10 CREATE INDEX draft(s) were generated only where predicate columns could be inferred.",
+    "recommended_runbook": "review_index_candidates",
+    "requires_approval": true,
+    "auto_execute": false
+  }
+]

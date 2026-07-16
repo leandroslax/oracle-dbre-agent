@@ -1,0 +1,18 @@
+
+HOST_NAME                          INSTANCE_NAME                                    STATUS                               Startup time
+---------------------------------- ------------------------------------------------ ------------------------------------ ------------------------------------------------------
+LOGINS                         CONNECTED
+------------------------------ ---------------------------------
+ELCID                              wmsprd                                           OPEN                                 15-MAR-2026 09:32
+ALLOWED                        CURRENT
+
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+DATABASE|WMSPRD|READ WRITE|PRIMARY|ARCHIVELOG
+Elapsed: 00:00:00.00
+INSTANCE|wmsprd|ELCID|12.2.0.1.0|OPEN|ACTIVE
+Elapsed: 00:00:00.01
+INVALID_OBJECTS|2
+Elapsed: 00:00:00.03

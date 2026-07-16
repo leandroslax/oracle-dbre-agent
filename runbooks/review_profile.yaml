@@ -1,0 +1,17 @@
+id: review_profile
+title: Review Oracle profile security settings
+risk: medium
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Confirm application users and password policy compatibility.
+  - Confirm current profiles and assigned users.
+action_template: |
+  ALTER PROFILE <PROFILE_NAME> LIMIT FAILED_LOGIN_ATTEMPTS 10;
+  ALTER PROFILE <PROFILE_NAME> LIMIT PASSWORD_LIFE_TIME 180;
+  ALTER PROFILE <PROFILE_NAME> LIMIT PASSWORD_LOCK_TIME 1;
+validation:
+  - Confirm DBA_PROFILES values.
+  - Confirm no application account was unexpectedly locked.
+rollback:
+  - Restore previous profile limits.

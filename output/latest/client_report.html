@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<style>
+body { margin:0; padding:0; background:#f3f6f8; color:#1f2933; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+.wrap { width:calc(100% - 32px); margin:0 auto; padding:16px; box-sizing:border-box; }
+.header { background:#12395b; color:#fff; padding:22px 24px; border-radius:8px 8px 0 0; }
+.header h1 { margin:0 0 8px 0; font-size:24px; }
+.brand { display:table; width:100%; }
+.brand-text { display:table-cell; vertical-align:middle; }
+.brand-logo { display:table-cell; width:240px; text-align:right; vertical-align:middle; }
+.brand-logo img { max-width:220px; max-height:74px; background:#fff; border-radius:6px; padding:8px; }
+.signature { background:#fff; border:1px solid #d9e2ec; padding:14px 18px; margin-bottom:14px; text-align:right; }
+.signature img { max-width:220px; max-height:70px; }
+.meta { color:#d9e8f5; font-size:13px; }
+.panel { background:#fff; border:1px solid #d9e2ec; padding:18px; margin-bottom:14px; overflow:hidden; }
+.score-box { border-left:8px solid #16803c; background:#fff; padding:22px; }
+.score-number { font-size:48px; font-weight:bold; color:#16803c; }
+.pill { display:inline-block; background:#e8f7ee; color:#16803c; border:1px solid #16803c; border-radius:999px; padding:6px 12px; font-weight:bold; font-size:12px; }
+.grid { display:table; width:100%; border-spacing:10px; margin:8px -10px; }
+.card { display:table-cell; background:#f8fafc; border:1px solid #d9e2ec; padding:12px; border-radius:6px; width:20%; }
+.value { font-size:22px; font-weight:bold; color:#12395b; }
+.label { color:#52606d; font-size:12px; font-weight:bold; }
+table { width:100%; border-collapse:collapse; margin-top:10px; table-layout:fixed; }
+th, td { border:1px solid #d9e2ec; padding:8px; text-align:left; vertical-align:top; }
+th { background:#eef4f8; color:#12395b; }
+.status { display:inline-block; border-radius:999px; padding:5px 9px; color:#fff; font-size:11px; font-weight:bold; }
+.ok { background:#16803c; }
+.warning { background:#b7791f; }
+.critical { background:#b42318; }
+.note { color:#52606d; font-size:12px; line-height:1.45; }
+.bar-track { display:inline-block; width:calc(100% - 120px); height:12px; background:#e5e7eb; border-radius:999px; overflow:hidden; vertical-align:middle; }
+.bar-used { display:block; height:12px; background:#b7791f; border-radius:999px; }
+.bar-effective { display:block; height:12px; background:#1f4e79; border-radius:999px; }
+.bar-label { display:inline-block; width:92px; color:#52606d; font-size:11px; }
+.disk-row { display:table; width:100%; border-bottom:1px solid #d9e2ec; padding:10px 0; }
+.disk-name { display:table-cell; width:260px; font-weight:bold; color:#12395b; vertical-align:middle; }
+.disk-bars { display:table-cell; vertical-align:middle; }
+.disk-meta { display:table-cell; width:300px; font-size:12px; color:#334e68; vertical-align:middle; padding-left:14px; }
+.bar-free { display:block; height:12px; background:#16803c; border-radius:999px; }
+.bar-table { display:block; height:12px; background:#1f4e79; border-radius:999px; }
+.ts-row { display:table; width:100%; border-bottom:1px solid #d9e2ec; padding:10px 0; }
+.ts-name { display:table-cell; width:180px; font-weight:bold; color:#12395b; vertical-align:middle; }
+.ts-bars { display:table-cell; vertical-align:middle; }
+.ts-meta { display:table-cell; width:260px; font-size:12px; color:#334e68; vertical-align:middle; padding-left:14px; }
+.nowrap { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.muted { color:#52606d; }
+.small { font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">
+      <div class="brand-text">
+        <h1>Relatorio Executivo Oracle DBRE</h1>
+        <div class="meta">Cliente: MUNDIAL LOGISTICS | Ambiente: PRODUCAO | Host: ELCID | SID: wmsprd | Execucao: 20260626_162036</div>
+      </div>
+      <div class="brand-logo"><img src="https://www.slax.com.br/logos/Mundial-Logo-Slogam-1.png" alt="Logo cliente"></div>
+    </div>
+  </div>
+  <div class="panel score-box">
+    <div class="score-number">97/100</div>
+    <div><span class="pill">SAUDAVEL</span> <span class="note">Tendencia: <strong>stable</strong></span></div>
+    <p>Este relatorio apresenta uma visao executiva do ambiente Oracle, com foco em disponibilidade, capacidade, backup, performance, seguranca e operacao.</p>
+  </div>
+  <div class="panel">
+    <h2>Resumo Executivo</h2>
+    <p><strong>Status:</strong> 1 finding(s) de atencao exigem acompanhamento DBA.</p>
+    <p><strong>Principais frentes:</strong> 49 melhoria(s) de query, 10 recomendacao(oes) de indice para avaliacao DBA, 11 risco(s) de profile, 0 critico(s), 1 atencao.</p>
+    <p><strong>Ganho potencial estimado:</strong> 20% a 40% nos SQLs priorizados apos validacao tecnica. Foram identificados 49 SQL(s) para melhoria e 10 recomendacao(oes) de indice, impactando 175828 execucao(oes) e 12465907197 buffer gets nas evidencias coletadas.</p>
+    <p class="note">Nenhuma acao corretiva foi executada automaticamente. Itens tecnicos e comandos ficam restritos ao analista DBA.</p>
+  </div>
+  <div class="panel">
+    <h2>Evolucao Desde o Ultimo Relatorio</h2>
+    <p class="note">Comparativo automatico entre esta coleta e o relatorio anterior salvo pelo agente. Quando a quantidade atual cai, significa que a pendencia melhorou, foi corrigida ou deixou de aparecer como evidencia.</p>
+    <table>
+      <tr><th>Indicador</th><th>Anterior</th><th>Atual</th><th>Resultado</th></tr>
+      <tr><td>Score geral</td><td>97</td><td>97</td><td>sem mudanca</td></tr>
+      <tr><td>Score performance</td><td>90</td><td>90</td><td>sem mudanca</td></tr>
+      <tr><td>Melhorias de query pendentes</td><td>49</td><td>49</td><td>sem mudanca</td></tr>
+      <tr><td>Recomendacoes de indice pendentes</td><td>10</td><td>10</td><td>sem mudanca</td></tr>
+      <tr><td>Riscos de profile</td><td>11</td><td>11</td><td>sem mudanca</td></tr>
+      <tr><td>Findings criticos</td><td>0</td><td>0</td><td>sem mudanca</td></tr>
+      <tr><td>Findings de atencao</td><td>1</td><td>1</td><td>sem mudanca</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Indicadores</h2>
+    <div class="grid">
+      <div class="card"><div class="value">100</div><div class="label">Disponibilidade</div></div>
+      <div class="card"><div class="value">100</div><div class="label">Capacidade</div></div>
+      <div class="card"><div class="value">100</div><div class="label">Backup</div></div>
+      <div class="card"><div class="value">90</div><div class="label">Performance</div></div>
+      <div class="card"><div class="value">96</div><div class="label">Seguranca</div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Plataforma e Versao Oracle</h2>
+    <table>
+      <tr><th>Item</th><th>Informacao</th><th>Leitura Executiva</th></tr>
+      <tr><td>Sistema Operacional</td><td>Red Hat Enterprise Linux Server release 7.9 (Maipo)</td><td>Base Linux onde o SGBD esta hospedado.</td></tr>
+      <tr><td>Versao Oracle</td><td>N/A</td><td>Existem versoes Oracle mais recentes. Recomenda-se avaliar roadmap de upgrade conforme suporte, certificacao da aplicacao e janela de mudanca.</td></tr>
+      <tr><td>Instancia</td><td>N/A</td><td>Status atual: N/A</td></tr>
+      <tr><td>Data de criacao</td><td>N/A</td><td>Data de criacao do banco de dados.</td></tr>
+      <tr><td>Ultimo startup</td><td>N/A</td><td>Data/hora da ultima inicializacao da instancia.</td></tr>
+      <tr><td>Modo Archive</td><td>N/A</td><td>ARCHIVELOG indica preparo para recuperacao ponto-no-tempo quando a politica de backup esta adequada.</td></tr>
+      <tr><td>Objetos Invalidos</td><td>0</td><td>Quando houver objetos invalidos, informar o suporte da aplicacao para validacao funcional, especialmente objetos com sufixos OLD/DEV.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Recursos de SO e SGBD</h2>
+    <div class="grid">
+      <div class="card"><div class="value">0</div><div class="label">CPU(s) SO</div></div>
+      <div class="card"><div class="value">0 MB</div><div class="label">Memoria Total SO</div></div>
+      <div class="card"><div class="value">0 MB</div><div class="label">Memoria Usada SO</div></div>
+      <div class="card"><div class="value">0 MB</div><div class="label">Memoria Livre SO</div></div>
+    </div>
+    <table>
+      <tr><th>Parametro Oracle</th><th>Valor Alocado</th><th>Leitura</th></tr>
+      <tr><td>SGA_TARGET</td><td>0 MB</td><td>Memoria alvo para SGA.</td></tr>
+      <tr><td>SGA_MAX_SIZE</td><td>0 MB</td><td>Limite maximo configurado para SGA.</td></tr>
+      <tr><td>PGA_AGGREGATE_TARGET</td><td>0 MB</td><td>Memoria alvo para PGA.</td></tr>
+      <tr><td>MEMORY_TARGET</td><td>0 MB</td><td>Memoria automatica total quando AMM esta habilitado.</td></tr>
+    </table>
+    <p class="note">CPU: N/A</p>
+    <table>
+      <tr><th>Recurso Oracle</th><th>Uso Simultaneo Atual</th><th>Maximo Observado</th><th>Parametro</th><th>Uso %</th></tr>
+      <tr><td>Processes</td><td>0</td><td>0</td><td>0</td><td><strong>0%</strong><div class="bar-track" style="width:100%;"><span class="bar-used" style="width:0%;"></span></div></td></tr>
+      <tr><td>Sessions</td><td>0</td><td>0</td><td>0</td><td><strong>0%</strong><div class="bar-track" style="width:100%;"><span class="bar-used" style="width:0%;"></span></div></td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Semaforo Operacional</h2>
+    <table>
+      <tr><th>Area</th><th>Status</th><th>Leitura</th></tr>
+      <tr><td>Banco</td><td><span class="status ok">OK</span></td><td>Instancia e abertura do banco</td></tr>
+      <tr><td>Listener</td><td><span class="status ok">OK</span></td><td>Conectividade basica</td></tr>
+      <tr><td>RMAN (Backup Fisico)</td><td><span class="status ok">OK</span></td><td>Ultimo backup valido: N/A</td></tr>
+      <tr><td>Data Pump (Backup Logico)</td><td><span class="status ok">OK</span></td><td>Status do ultimo log: N/A | Ultimo backup valido checado: N/A</td></tr>
+      <tr><td>Capacidade</td><td><span class="status ok">OK</span></td><td>Tablespaces e filesystems</td></tr>
+      <tr><td>Performance</td><td><span class="status warning">ATENCAO</span></td><td>Top SQL e oportunidades de otimizacao</td></tr>
+      <tr><td>Seguranca</td><td><span class="status warning">ATENCAO</span></td><td>Profiles e politicas basicas</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Tamanho do Banco e Projecao</h2>
+    <div class="grid">
+      <div class="card"><div class="value">0 GB</div><div class="label">Alocado Atual</div></div>
+      <div class="card"><div class="value">0 GB</div><div class="label">Usado Aproximado</div></div>
+      <div class="card"><div class="value">0 GB</div><div class="label">Maxsize Possivel</div></div>
+      <div class="card"><div class="value">Aguardando</div><div class="label">Possivel em 12 Meses</div></div>
+    </div>
+    <p class="note">Status da projecao: <strong>BASELINE</strong>. Historico insuficiente: aguardando pelo menos 31 dias validos para projetar crescimento com confianca.</p>
+  </div>
+  <div class="panel">
+    <h2>Top 10 Maiores Tabelas</h2>
+    <p class="note">Tabelas com maior volume alocado em DBA_SEGMENTS, excluindo schemas internos padrao.</p>
+    <p>Coleta de maiores tabelas nao disponivel nesta execucao.</p>
+  </div>
+  <div class="panel">
+    <h2>Oportunidades de Performance</h2>
+    <div class="grid">
+      <div class="card"><div class="value">49</div><div class="label">SQLs Para Melhoria</div></div>
+      <div class="card"><div class="value">10</div><div class="label">Indices Para Avaliacao</div></div>
+      <div class="card"><div class="value">20-40%</div><div class="label">Ganho Estimado</div></div>
+      <div class="card"><div class="value">175828</div><div class="label">Execucoes Impactadas</div></div>
+      <div class="card"><div class="value">12465907197</div><div class="label">Buffer Gets</div></div>
+    </div>
+    <p class="note">Os percentuais representam potencial de ganho nos SQLs priorizados, condicionado a teste, seletividade, estatisticas, impacto em DML e aprovacao em janela.</p>
+  </div>
+  <div class="panel">
+    <h2>Capacidade de Tablespaces</h2>
+    <p class="note">Uso efetivo considera AUTOEXTEND/MAXSIZE.</p>
+    <div class="ts-row">
+      <div class="ts-name">WMS_HIS</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 93.74%</span><span class="bar-track"><span class="bar-used" style="width:93.74%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 51.32%</span><span class="bar-track"><span class="bar-effective" style="width:51.32%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>9.76 GB</strong><br>Livre efetivo: <strong>138.72 GB</strong></div>
+    </div>
+    <div class="ts-row">
+      <div class="ts-name">SYSAUX</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 71.31%</span><span class="bar-track"><span class="bar-used" style="width:71.31%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 36.41%</span><span class="bar-track"><span class="bar-effective" style="width:36.41%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>7.03 GB</strong><br>Livre efetivo: <strong>30.52 GB</strong></div>
+    </div>
+    <div class="ts-row">
+      <div class="ts-name">WMS_TAB</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 79.89%</span><span class="bar-track"><span class="bar-used" style="width:79.89%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 6.58%</span><span class="bar-track"><span class="bar-effective" style="width:6.58%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>2.12 GB</strong><br>Livre efetivo: <strong>119.57 GB</strong></div>
+    </div>
+    <div class="ts-row">
+      <div class="ts-name">WMS_IND</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 87.28%</span><span class="bar-track"><span class="bar-used" style="width:87.28%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 5.06%</span><span class="bar-track"><span class="bar-effective" style="width:5.06%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>0.94 GB</strong><br>Livre efetivo: <strong>121.52 GB</strong></div>
+    </div>
+    <div class="ts-row">
+      <div class="ts-name">UNDOTBS1</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 7.67%</span><span class="bar-track"><span class="bar-used" style="width:7.67%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 4.29%</span><span class="bar-track"><span class="bar-effective" style="width:4.29%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>16.53 GB</strong><br>Livre efetivo: <strong>30.63 GB</strong></div>
+    </div>
+    <div class="ts-row">
+      <div class="ts-name">SYSTEM</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 31.17%</span><span class="bar-track"><span class="bar-used" style="width:31.17%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 2.27%</span><span class="bar-track"><span class="bar-effective" style="width:2.27%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>2.00 GB</strong><br>Livre efetivo: <strong>39.09 GB</strong></div>
+    </div>
+    <div class="ts-row">
+      <div class="ts-name">USERS</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 46.16%</span><span class="bar-track"><span class="bar-used" style="width:46.16%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 0.15%</span><span class="bar-track"><span class="bar-effective" style="width:0.15%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>0.06 GB</strong><br>Livre efetivo: <strong>31.95 GB</strong></div>
+    </div>
+    <div class="ts-row">
+      <div class="ts-name">STATSPACK</div>
+      <div class="ts-bars">
+        <div><span class="bar-label">Atual 1.00%</span><span class="bar-track"><span class="bar-used" style="width:1.00%;"></span></span></div>
+        <div style="margin-top:5px;"><span class="bar-label">Efetivo 0.00%</span><span class="bar-track"><span class="bar-effective" style="width:0.00%;"></span></span></div>
+      </div>
+      <div class="ts-meta">Livre atual: <strong>0.39 GB</strong><br>Livre efetivo: <strong>128.00 GB</strong></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Objetos Invalidos</h2>
+    <p class="note">Objetos invalidos podem indicar dependencias antigas ou de desenvolvimento, especialmente quando possuem sufixos OLD/DEV. O cliente deve informar somente o suporte da aplicacao para validacao funcional e saneamento desses objetos.</p>
+    <p>Nenhum objeto invalido fora de SYS/SYSTEM foi encontrado nesta coleta.</p>
+  </div>
+  <div class="panel">
+    <h2>Discos do SO</h2>
+    <p class="note">Espaco utilizado e livre por filesystem no servidor Linux. A barra laranja indica uso atual; a verde indica espaco livre.</p>
+    <p>Coleta de filesystems nao disponivel nesta execucao.</p>
+  </div>
+  <div class="panel">
+    <h2>Proximos Passos</h2>
+    <ul>
+      <li>Analista DBA revisa evidencias tecnicas separadamente antes de qualquer mudanca.</li>
+      <li>Alteracoes dependem de aprovacao, janela e validacao de impacto.</li>
+      <li>Acompanhar recorrencias e tendencia nas proximas execucoes.</li>
+    </ul>
+  </div>
+  <div class="signature"><img src="https://www.slax.com.br/logos/Allied-IT-colorido.png" alt="Assinatura"></div>
+</div>
+</body>
+</html>

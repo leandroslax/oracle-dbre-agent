@@ -1,0 +1,21 @@
+{
+  "run_id": "20260626_162036",
+  "client": "MUNDIAL LOGISTICS",
+  "environment": "PRODUCAO",
+  "host": "ELCID",
+  "sid": "wmsprd",
+  "overall_score": 97,
+  "weighted_score": 97,
+  "weighted_score_label": "BAIXO RISCO",
+  "score_class": "ok",
+  "trend": "stable",
+  "trend_delta": 0,
+  "domains": {
+    "availability": 100,
+    "capacity": 100,
+    "backup_recovery": 100,
+    "performance": 90,
+    "security": 96,
+    "operations": 100
+  }
+}

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<style>
+body { margin:0; padding:0; background:#eef3f7; color:#17202a; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+.wrap { max-width:1180px; margin:0 auto; padding:26px; }
+.hero { background:#102f4f; color:#fff; padding:26px 28px; border-radius:8px 8px 0 0; }
+.hero h1 { margin:0 0 8px 0; font-size:26px; letter-spacing:0; }
+.hero .meta { color:#d9e8f5; font-size:13px; line-height:1.5; }
+.panel { background:#fff; border:1px solid #d6e0ea; padding:18px; margin-bottom:14px; }
+.grid { display:table; width:100%; border-spacing:10px; margin:8px -10px; }
+.card { display:table-cell; background:#fff; border:1px solid #d6e0ea; padding:16px; border-radius:6px; width:25%; }
+.label { color:#52606d; text-transform:uppercase; font-size:11px; font-weight:bold; }
+.value { font-size:26px; font-weight:bold; margin-top:6px; color:#102f4f; }
+table { width:100%; border-collapse:collapse; margin-top:10px; table-layout:fixed; }
+th, td { border:1px solid #d6e0ea; padding:8px; text-align:left; vertical-align:top; overflow-wrap:anywhere; word-break:break-word; }
+th { background:#eaf1f7; color:#102f4f; }
+.badge { display:inline-block; border-radius:4px; padding:4px 7px; color:#fff; font-size:11px; font-weight:bold; }
+.critical { background:#b42318; }
+.warning { background:#b7791f; }
+.info { background:#1f4e79; }
+.note { color:#52606d; font-size:12px; line-height:1.45; }
+pre { background:#f8fafc; color:#111827; border:1px solid #cbd5e1; padding:12px; border-radius:6px; overflow:auto; white-space:pre-wrap; font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.45; }
+.sql-sample-label { color:#52606d; font-size:12px; font-weight:bold; margin-bottom:6px; }
+.sql-sample { display:block; max-width:100%; box-sizing:border-box; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; font-family:Consolas,'Courier New',monospace; font-size:12px; line-height:1.35; background:#f8fafc; color:#111827; border:1px solid #cbd5e1; border-radius:6px; padding:9px; }
+.sql-row td { background:#fbfdff; }
+.score-pill { display:inline-block; background:#e8f7ee; color:#16803c; border:1px solid #16803c; border-radius:999px; padding:6px 12px; font-weight:bold; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Relatorio de SQLs Custosas</h1>
+    <div class="meta">Cliente: MUNDIAL LOGISTICS | Ambiente: PRODUCAO | Host: ELCID | SID: wmsprd | Run ID: 20260626_162036</div>
+  </div>
+  <div class="panel" style="background:#ffffff;border:1px solid #d6e0ea;border-left:8px solid #16803c;padding:22px;margin-bottom:14px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:0;margin:0;">
+      <tr>
+        <td style="border:0;padding:0 22px 0 0;vertical-align:middle;width:165px;">
+          <div style="width:132px;height:132px;border-radius:50%;background:#e8f7ee;border:6px solid #16803c;text-align:center;">
+            <div style="font-size:44px;line-height:48px;font-weight:bold;color:#16803c;padding-top:27px;">97</div>
+            <div style="font-size:12px;color:#16803c;font-weight:bold;">/ 100</div>
+          </div>
+        </td>
+        <td style="border:0;padding:0;vertical-align:middle;">
+          <h2 style="margin:0 0 8px 0;color:#102f4f;font-size:24px;">DBRE Health Score</h2>
+          <div style="margin-bottom:10px;">
+            <span class="score-pill">SAUDAVEL</span>
+            <span style="display:inline-block;margin-left:8px;color:#52606d;font-size:13px;">Trend: <strong>stable</strong></span>
+          </div>
+          <div style="color:#334e68;font-size:14px;line-height:1.45;">
+            Score operacional consolidado do ambiente Oracle, ponderando disponibilidade, capacidade, backup, performance, seguranca e operacao.
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Score Por Dominio</h2>
+    <table>
+      <tr><th>Dominio</th><th>Score</th><th>Leitura DBRE</th></tr>
+      <tr><td><strong>Availability</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#16803c;width:100%;"></div></div></td><td>Instancia e listener</td></tr>
+      <tr><td><strong>Capacity</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:100%;"></div></div></td><td>Tablespaces e filesystems</td></tr>
+      <tr><td><strong>Backup/Recovery</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:100%;"></div></div></td><td>RMAN/Data Pump e prontidao de recuperacao</td></tr>
+      <tr><td><strong>Performance</strong></td><td><strong>90</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:90%;"></div></div></td><td>Top SQL e candidatos de indice</td></tr>
+      <tr><td><strong>Security</strong></td><td><strong>96</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:96%;"></div></div></td><td>Profiles e postura basica de seguranca</td></tr>
+      <tr><td><strong>Operations</strong></td><td><strong>100</strong><div style="background:#e5e7eb;height:10px;border-radius:999px;overflow:hidden;"><div style="height:10px;background:#1f4e79;width:100%;"></div></div></td><td>Jobs, locks e alert log</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <div class="grid">
+      <div class="card"><div class="label">SQLs Unicas Avaliadas</div><div class="value">17</div></div>
+      <div class="card"><div class="label">Melhorias Detectadas</div><div class="value">49</div></div>
+      <div class="card"><div class="label">Drafts de Indice</div><div class="value">10</div></div>
+      <div class="card"><div class="label">Maior Elapsed(s)</div><div class="value">789341.73</div></div>
+    </div>
+    <p class="note">Este relatorio e focado somente em performance SQL. As consultas de diagnostico ja foram executadas pelo agente; abaixo ficam evidencias e melhorias sugeridas para aprovacao tecnica.</p>
+  </div>
+  <div class="panel">
+    <h2>Resumo Executivo</h2>
+    <table>
+      <tr><th>Ponto</th><th>Leitura</th><th>Acao Recomendada</th></tr>
+      <tr><td>Maior consumo por tempo</td><td>Top elapsed total: 789341.73 segundos</td><td>Priorizar SQLs com alto elapsed total e alto volume de execucao.</td></tr>
+      <tr><td>Maior consumo por buffer</td><td>Top buffer gets: 4112574308</td><td>Revisar planos com leitura logica alta, full scans e oportunidades de indice seletivo.</td></tr>
+      <tr><td>Indices sugeridos</td><td>10 comando(s) gerado(s) quando havia coluna inferida por predicado.</td><td>Validar seletividade, indices existentes e impacto em DML antes de executar.</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Top SQL por Custo</h2>
+    <table>
+      <tr><th>Tipo</th><th>Rank</th><th>SQL ID</th><th>Exec</th><th>Elapsed(s)</th><th>CPU(s)</th><th>Buffers</th><th>Schema</th></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>1</td><td>6gxvgyb9jnq8s</td><td>1216465</td><td>789341.73</td><td>778385.36</td><td>3559196118</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">Begin PKG_HOST_ACHE_INTERFACE.SHIPMENT_FOR_DELETE(:v0, :v1, :v2); End;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>2</td><td>atxpm3n1y1j7x</td><td>104123</td><td>562809.22</td><td>508958.14</td><td>1127778513</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>3</td><td>2sar6hj2hwuv4</td><td>119949</td><td>548866.63</td><td>540828.32</td><td>414141652</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">BEGIN PKG_ORD_CO_ANALYZER_MND.JOB_ORD_CO_UPDATE; COMMIT; END;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>4</td><td>4c1vsw3vyu7ry</td><td>1218212669</td><td>334384.74</td><td>99185.65</td><td>138942</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PRT_PRINT.LABEL_GetPendingFile(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>5</td><td>akpgpk9197gjr</td><td>38445</td><td>306622.80</td><td>262235.49</td><td>3438760588</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT &quot;p&quot;.&quot;PKL_ID&quot;, &quot;p&quot;.&quot;PKL_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_ASIGNED_DATE&quot;, &quot;p&quot;.&quot;PKL_DT_COMPLETION&quot;, &quot;p&quot;.&quot;PKL_DT_CREATION&quot;, &quot;p&quot;.&quot;PKL_DESTINATION_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_DETAILS&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_CHANGE&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_STATUS_CHANGE&quot;, &quot;p&quot;.&quot;PKL_POS_ID&quot;, &quot;p&quot;.&quot;PKL_PRIORITY&quot;, &quot;p&quot;.&quot;PKL_SEQUENCE&quot;, &quot;p&quot;.&quot;PKL_STATUS_VALUE&quot;, &quot;p&quot;.&quot;PKL_US_ID&quot;, &quot;p&quot;.&quot;PKL_WAV_ID&quot;, &quot;p&quot;.&quot;MND_TOTE_ID&quot;, &quot;t&quot;.&quot;PLD_ID&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_CHANGE&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_STATUS_CHANGE&quot;, &quot;t&quot;.&quot;PLD_CO_ID&quot;, &quot;t&quot;.&quot;PLD_COL_ID&quot;, &quot;t&quot;.&quot;PLD_QTY_PICKED&quot;, &quot;t&quot;.&quot;PLD_PKL_ID</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>6</td><td>1n2utrc630pqt</td><td>367942</td><td>261742.70</td><td>256695.76</td><td>3277081577</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_SRT_DISPATCH_MUNDIAL.LABEL_INFORMATION(P_SRT_ID=&gt;:P_SRT_ID, P_PAID=&gt;:P_PAID, P_INDUCTION=&gt;:P_INDUCTION, P_BARCODE=&gt;:P_BARCODE, P_BARCODE_2=&gt;:P_BARCODE_2, P_BARCODE_3=&gt;:P_BARCODE_3, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>7</td><td>292hdvad670nj</td><td>1223590910</td><td>258794.47</td><td>53237.25</td><td>373</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PRT_PRINT.LABEL_GetPendingPrint(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>8</td><td>97zsr32cz5wj1</td><td>412389</td><td>176971.05</td><td>174194.89</td><td>1622491863</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">Begin PKG_HOST_ACHE_INTERFACE.TASK_NOT_CREATED(:v0, :v1, :v2, :v3, :v4, :v5); End;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>9</td><td>fadn7uxz06nmb</td><td>72</td><td>142868.32</td><td>127766.95</td><td>1591771197</td><td>BACKUP</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample"> BEGIN    SYS.KUPW$WORKER.MAIN('SYS_EXPORT_FULL_02', 'BACKUP', 0);  END;</div></td></tr>
+      <tr><td>TOPSQL_ELAPSED</td><td>10</td><td>1avsjakmb2gz8</td><td>277578244</td><td>115806.67</td><td>40971.17</td><td>885995446</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PTL_DRV.TAG_LoadNext(P_GATEWAY=&gt;:P_GATEWAY, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>1</td><td>8yhzku5uv3fu9</td><td>25051</td><td>17145.42</td><td>16879.35</td><td>4112574308</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT COUNT(*) FROM INV_UA UA JOIN INV_IUA IUA ON UA.UA_ID = IUA.IUA_UA_ID AND UA.UA_REF_EXT LIKE 'REPLENISH' AND UA.UA_BARCODE NOT LIKE '%?%' AND (UA.UA_BARCODE = :B1 OR IUA.IUA_BARCODE = :B1 )</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>2</td><td>cjdsg45pzk0jg</td><td>104124</td><td>66701.44</td><td>65699.70</td><td>3789869970</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>3</td><td>6gxvgyb9jnq8s</td><td>1216465</td><td>789341.73</td><td>778385.36</td><td>3559196118</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">Begin PKG_HOST_ACHE_INTERFACE.SHIPMENT_FOR_DELETE(:v0, :v1, :v2); End;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>4</td><td>akpgpk9197gjr</td><td>38445</td><td>306624.55</td><td>262236.50</td><td>3438771024</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT &quot;p&quot;.&quot;PKL_ID&quot;, &quot;p&quot;.&quot;PKL_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_ASIGNED_DATE&quot;, &quot;p&quot;.&quot;PKL_DT_COMPLETION&quot;, &quot;p&quot;.&quot;PKL_DT_CREATION&quot;, &quot;p&quot;.&quot;PKL_DESTINATION_ARE_ID&quot;, &quot;p&quot;.&quot;PKL_DETAILS&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_CHANGE&quot;, &quot;p&quot;.&quot;PKL_DT_LAST_STATUS_CHANGE&quot;, &quot;p&quot;.&quot;PKL_POS_ID&quot;, &quot;p&quot;.&quot;PKL_PRIORITY&quot;, &quot;p&quot;.&quot;PKL_SEQUENCE&quot;, &quot;p&quot;.&quot;PKL_STATUS_VALUE&quot;, &quot;p&quot;.&quot;PKL_US_ID&quot;, &quot;p&quot;.&quot;PKL_WAV_ID&quot;, &quot;p&quot;.&quot;MND_TOTE_ID&quot;, &quot;t&quot;.&quot;PLD_ID&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_CHANGE&quot;, &quot;t&quot;.&quot;PLD_DT_LAST_STATUS_CHANGE&quot;, &quot;t&quot;.&quot;PLD_CO_ID&quot;, &quot;t&quot;.&quot;PLD_COL_ID&quot;, &quot;t&quot;.&quot;PLD_QTY_PICKED&quot;, &quot;t&quot;.&quot;PLD_PKL_ID</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>5</td><td>2wkx5bf7g6ya8</td><td>26138</td><td>33816.44</td><td>33148.52</td><td>3438117943</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">BEGIN MND_WEB_STOCK.MNDAdjustInventory_Search( :A,:B,:C,:D,:E); END;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>6</td><td>1n2utrc630pqt</td><td>367942</td><td>261742.70</td><td>256695.76</td><td>3277081577</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_SRT_DISPATCH_MUNDIAL.LABEL_INFORMATION(P_SRT_ID=&gt;:P_SRT_ID, P_PAID=&gt;:P_PAID, P_INDUCTION=&gt;:P_INDUCTION, P_BARCODE=&gt;:P_BARCODE, P_BARCODE_2=&gt;:P_BARCODE_2, P_BARCODE_3=&gt;:P_BARCODE_3, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>7</td><td>d9p6zn3ccksvf</td><td>16397</td><td>43605.42</td><td>39800.24</td><td>3237309281</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">DELETE FROM MND_WAL_WAV_LOAD WHERE WAL_LOADID IN ( SELECT WAL_LOADID FROM MND_WAL_WAV_LOAD WHERE 1 = 1 AND WAL_LOADID NOT IN (SELECT CO.CO_TP_LOADID FROM MND_ORD_CO CO) UNION ALL SELECT WAL_LOADID FROM MND_WAL_WAV_LOAD WHERE WAL_LOADID IN (SELECT CO.CO_TP_LOADID FROM MND_ORD_CO CO WHERE CO_TP_LOADID IN (SELECT CO_TP_LOADID FROM (SELECT CO_TP_LOADID, COUNT(*) FROM ( SELECT CO.CO_TP_LOADID, CO.CO_STATUS_VALUE, COUNT(*) QTD FROM MND_ORD_CO CO GROUP BY CO.CO_TP_LOADID, CO.CO_STATUS_VALUE) GROUP BY C</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>8</td><td>786hu3f6nkdw8</td><td>279256</td><td>109823.59</td><td>103093.20</td><td>3204331817</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">Begin WMS_WEB.WEB_COMMAND(:v0, :v1, :v2, :v3); End;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>9</td><td>dc5x72yw6m3gu</td><td>2603</td><td>83836.58</td><td>76524.83</td><td>3085291919</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+      <tr><td>TOPSQL_BUFFER</td><td>10</td><td>9n6ywz9qtg5my</td><td>144</td><td>79280.42</td><td>76833.89</td><td>2812302042</td><td>MUNDIAL</td></tr>
+      <tr class="sql-row"><td colspan="8"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_start TIMESTAMP WITH TIME ZONE := :job_scheduled_start;  window_start TIMESTAMP WITH TIME ZONE := :window_start;  window_end TIMESTAMP WITH TIME ZONE := :window_end;  chain_id VARCHAR2(14) :=  :chainid;</div></td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Melhorias Recomendadas</h2>
+    <table>
+      <tr><th>Severidade</th><th>Categoria</th><th>SQL ID</th><th>Schema</th><th>Evidencia</th><th>Melhoria</th></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>6gxvgyb9jnq8s</td><td>MUNDIAL</td><td>Elapsed total 789341.73s, execucoes 1216465, avg .6489s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">Begin PKG_HOST_ACHE_INTERFACE.SHIPMENT_FOR_DELETE(:v0, :v1, :v2); End;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>atxpm3n1y1j7x</td><td>MUNDIAL</td><td>Elapsed total 562815.62s, execucoes 104124, avg 5.4052s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">DECLARE job BINARY_INTEGER := :job;  next_date TIMESTAMP WITH TIME ZONE := :mydate;  broken BOOLEAN := FALSE;  job_name VARCHAR2(128) := :job_name;  job_subname VARCHAR2(128) := :job_subname;  job_owner VARCHAR2(128) := :job_owner;  job_start TIMESTAMP WITH TIME ZONE := :job_start;  job_scheduled_st</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>2sar6hj2hwuv4</td><td>MUNDIAL</td><td>Elapsed total 548866.63s, execucoes 119949, avg 4.5758s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">BEGIN PKG_ORD_CO_ANALYZER_MND.JOB_ORD_CO_UPDATE; COMMIT; END;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>4c1vsw3vyu7ry</td><td>MUNDIAL</td><td>Elapsed total 334385.42s, execucoes 1218214933, avg .0003s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PRT_PRINT.LABEL_GetPendingFile(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>1n2utrc630pqt</td><td>MUNDIAL</td><td>Elapsed total 261745.89s, execucoes 367946, avg .7114s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_SRT_DISPATCH_MUNDIAL.LABEL_INFORMATION(P_SRT_ID=&gt;:P_SRT_ID, P_PAID=&gt;:P_PAID, P_INDUCTION=&gt;:P_INDUCTION, P_BARCODE=&gt;:P_BARCODE, P_BARCODE_2=&gt;:P_BARCODE_2, P_BARCODE_3=&gt;:P_BARCODE_3, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>292hdvad670nj</td><td>MUNDIAL</td><td>Elapsed total 258795s, execucoes 1223593204, avg .0002s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PRT_PRINT.LABEL_GetPendingPrint(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>97zsr32cz5wj1</td><td>MUNDIAL</td><td>Elapsed total 176972s, execucoes 412391, avg .4291s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">Begin PKG_HOST_ACHE_INTERFACE.TASK_NOT_CREATED(:v0, :v1, :v2, :v3, :v4, :v5); End;</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>PLSQL_COST</td><td>fadn7uxz06nmb</td><td>BACKUP</td><td>Elapsed total 142868.32s, execucoes 72, avg 1984.2822s</td><td>SQL_ID representa chamada PL/SQL. Melhorar procedure/package interna: reduzir loops, commits frequentes, consultas repetitivas e instrumentar modulo/acao com DBMS_APPLICATION_INFO.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample"> BEGIN    SYS.KUPW$WORKER.MAIN('SYS_EXPORT_FULL_02', 'BACKUP', 0);  END;</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>3makqxt08du2d</td><td>MUNDIAL</td><td>Buffer gets por execucao 8599326.75, execucoes 8, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT COW_ROMANEIO_ID, COW_CO_ID, COW_STATUS_DESCR,     coW_doca,coW_chute,COW_DATA_RECEPCAO,COW_DATA_INICIO,COW_DATA_FIN,     COW_CRACHA, COW_ONDA,COW_PRIORITY, COW_STATUS     FROM ORD_CO_ROMANEIOS_HIST_VIEW COW WHERE 1=1</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>ff2h9933r9ara</td><td>MUNDIAL</td><td>Buffer gets por execucao 2778384.89, execucoes 9, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">select * from (SELECT  stk_owner,stk_ua,stk_iua,stk_itm_id,stk_itm_desc,stk_itm_initials,stk_lote,stk_pos_id,stk_qty_init,stk_qty_default,stk_qty_un,stk_qty_cx,stk_qty_reser_un,stk_qty_reser_cx,stk_iua_channel,stk_ua_channel,stk_barcode,stk_type_value,stk_status_value,stk_obs,stk_reception_date,stk_</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>9x140va59b49y</td><td>MUNDIAL</td><td>Buffer gets por execucao 2764423.51, execucoes 413, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT * FROM MND_EXP_MONITOR</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>44gupdrb9s0xt</td><td>MUNDIAL</td><td>Buffer gets por execucao 449615, execucoes 1, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT CO.CO_wave fco_ONDA,        wav.wav_creation_date fco_DATA_CRIACAO,        wav.wav_dt_last_status_change fco_DATA_FINALIZACAO,        co.CO_tp_loadid fco_CARGA,        co.CO_tp_carrier fco_CO_tp_transportadora,        co.CO_cust_add_region fco_co_estado,        co.CO_chute fco_chute,        c</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>cghmjrjmptwjt</td><td>MUNDIAL</td><td>Buffer gets por execucao 426294, execucoes 1, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT CO.CO_wave fco_ONDA,        wav.wav_creation_date fco_DATA_CRIACAO,        wav.wav_dt_last_status_change fco_DATA_FINALIZACAO,        co.CO_tp_loadid fco_CARGA,        co.CO_tp_carrier fco_CO_tp_transportadora,        co.CO_cust_add_region fco_co_estado,        co.CO_chute fco_chute,        c</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>0mptzr70nuxbk</td><td>MUNDIAL</td><td>Buffer gets por execucao 423223.37, execucoes 217, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">select count(*) from (SELECT  null,pos_id_external,pos_status,stk_itm_id,stk_itm_txt,stk_initials,stk_meu_id,stk_lote,stk_qty,stk_barcode,stk_qty_per_box,stk_qty_box,stk_en_id,pos_num_uas,pos_capacity,stk_ua_pos_in_chanel,stk_local,stk_iua_id  FROM MND_LM_POS_ALL WHERE 1 = 1 )</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>53du2h0h4dnuf</td><td>MUNDIAL</td><td>Buffer gets por execucao 423210.54, execucoes 212, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT  null,pos_id_external,pos_status,stk_itm_id,stk_itm_txt,stk_initials,stk_meu_id,stk_lote,stk_qty,stk_barcode,stk_qty_per_box,stk_qty_box,stk_en_id,pos_num_uas,pos_capacity,stk_ua_pos_in_chanel,stk_local,stk_iua_id  FROM MND_LM_POS_ALL WHERE 1 = 1</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_BUFFER_PER_EXEC</td><td>6x89j6ahqk2bg</td><td>MUNDIAL</td><td>Buffer gets por execucao 423083, execucoes 1, disk reads 0</td><td>Validar plano e predicados. Se houver FULL TABLE SCAN seletivo, avaliar indice nas colunas de filtro/join. Se estimativa divergir da realidade, atualizar estatisticas/histogramas.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT fco_co_ext_ref,fco_co_ext_ref,                        fco_col_id,        fco_col_position,        fco_itm_id,        fco_itm_desc,        fco_itm_initials,        fco_col_lote,        fco_col_qty,        fco_col_qty_reser,        fco_col_qty_picked,        fco_qty_std,        fco_cx_requested</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>3makqxt08du2d</td><td>MUNDIAL</td><td>Elapsed medio 69.7787s, execucoes 8, CPU total 546.59s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT COW_ROMANEIO_ID, COW_CO_ID, COW_STATUS_DESCR,     coW_doca,coW_chute,COW_DATA_RECEPCAO,COW_DATA_INICIO,COW_DATA_FIN,     COW_CRACHA, COW_ONDA,COW_PRIORITY, COW_STATUS     FROM ORD_CO_ROMANEIOS_HIST_VIEW COW WHERE 1=1</div></td></tr>
+      <tr><td><span class="badge critical">CRITICAL</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>9x140va59b49y</td><td>MUNDIAL</td><td>Elapsed medio 30.5606s, execucoes 413, CPU total 11438.94s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT * FROM MND_EXP_MONITOR</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>ff2h9933r9ara</td><td>MUNDIAL</td><td>Elapsed medio 27.5506s, execucoes 9, CPU total 243.72s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">select * from (SELECT  stk_owner,stk_ua,stk_iua,stk_itm_id,stk_itm_desc,stk_itm_initials,stk_lote,stk_pos_id,stk_qty_init,stk_qty_default,stk_qty_un,stk_qty_cx,stk_qty_reser_un,stk_qty_reser_cx,stk_iua_channel,stk_ua_channel,stk_barcode,stk_type_value,stk_status_value,stk_obs,stk_reception_date,stk_</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>068f6s4qskvkb</td><td>BACKUP</td><td>Elapsed medio 18.2776s, execucoes 1, CPU total 17.95s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">CREATE TABLE &quot;BACKUP&quot;.&quot;ET$0177CD350001&quot;     ( &quot;CO_ID&quot;,   &quot;CO_EXT_REF&quot;,   &quot;CO_TYPE&quot;,   &quot;CO_STATUS_VALUE&quot;,   &quot;CO_TYPE_VALUE&quot;,   &quot;CO_PRIORITY&quot;,   &quot;CO_RECEPTION_DATE&quot;,   &quot;CO_DATE&quot;,   &quot;CO_INIT_DATE&quot;,   &quot;CO_CLIENT_ID&quot;,   &quot;CO_CLIENT_DESCR&quot;,   &quot;CO_CARRIER_ID&quot;,   &quot;CO_OWNER_ID&quot;,   &quot;CO_COMMENT_1&quot;,   &quot;CO_COMMEN</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>0sz178anc7jrp</td><td>BACKUP</td><td>Elapsed medio 18.1518s, execucoes 1, CPU total 17.88s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">CREATE TABLE &quot;BACKUP&quot;.&quot;ET$010455A00001&quot;     ( &quot;CO_ID&quot;,   &quot;CO_EXT_REF&quot;,   &quot;CO_TYPE&quot;,   &quot;CO_STATUS_VALUE&quot;,   &quot;CO_TYPE_VALUE&quot;,   &quot;CO_PRIORITY&quot;,   &quot;CO_RECEPTION_DATE&quot;,   &quot;CO_DATE&quot;,   &quot;CO_INIT_DATE&quot;,   &quot;CO_CLIENT_ID&quot;,   &quot;CO_CLIENT_DESCR&quot;,   &quot;CO_CARRIER_ID&quot;,   &quot;CO_OWNER_ID&quot;,   &quot;CO_COMMENT_1&quot;,   &quot;CO_COMMEN</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>crdg38y04qtak</td><td>BACKUP</td><td>Elapsed medio 17.6848s, execucoes 1, CPU total 17.42s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">CREATE TABLE &quot;BACKUP&quot;.&quot;ET$014092ED0001&quot;     ( &quot;CO_ID&quot;,   &quot;CO_EXT_REF&quot;,   &quot;CO_TYPE&quot;,   &quot;CO_STATUS_VALUE&quot;,   &quot;CO_TYPE_VALUE&quot;,   &quot;CO_PRIORITY&quot;,   &quot;CO_RECEPTION_DATE&quot;,   &quot;CO_DATE&quot;,   &quot;CO_INIT_DATE&quot;,   &quot;CO_CLIENT_ID&quot;,   &quot;CO_CLIENT_DESCR&quot;,   &quot;CO_CARRIER_ID&quot;,   &quot;CO_OWNER_ID&quot;,   &quot;CO_COMMENT_1&quot;,   &quot;CO_COMMEN</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>cy2tjcz8tv8zd</td><td>BACKUP</td><td>Elapsed medio 16.8906s, execucoes 1, CPU total 16.19s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT /*+all_rows*/ SYS_XMLGEN(VALUE(KU$), XMLFORMAT.createFormat2('TABLE_T', '7')), KU$.OBJ_NUM ,KU$.ANC_OBJ.NAME ,KU$.ANC_OBJ.OWNER_NAME ,KU$.ANC_OBJ.TYPE_NAME ,KU$.BASE_OBJ.NAME ,KU$.BASE_OBJ.OWNER_NAME ,KU$.BASE_OBJ.TYPE_NAME ,KU$.SPARE1 ,KU$.XMLSCHEMACOLS ,KU$.SCHEMA_OBJ.NAME ,KU$.SCHEMA_OBJ.N</div></td></tr>
+      <tr><td><span class="badge warning">WARNING</span></td><td>HIGH_ELAPSED_PER_EXEC</td><td>4agxk3g8am9p1</td><td>BACKUP</td><td>Elapsed medio 16.7788s, execucoes 1, CPU total 16.3s</td><td>Priorizar tuning deste SQL_ID. Verificar plano, binds, cardinalidade, waits, estatisticas e desenho da query. Avaliar rewrite antes de criar indice.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT /*+all_rows*/ SYS_XMLGEN(VALUE(KU$), XMLFORMAT.createFormat2('TABLE_T', '7')), KU$.OBJ_NUM ,KU$.ANC_OBJ.NAME ,KU$.ANC_OBJ.OWNER_NAME ,KU$.ANC_OBJ.TYPE_NAME ,KU$.BASE_OBJ.NAME ,KU$.BASE_OBJ.OWNER_NAME ,KU$.BASE_OBJ.TYPE_NAME ,KU$.SPARE1 ,KU$.XMLSCHEMACOLS ,KU$.SCHEMA_OBJ.NAME ,KU$.SCHEMA_OBJ.N</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>292hdvad670nj</td><td>MUNDIAL</td><td>Execucoes 1223593549, elapsed total 258795.08s, buffer gets 373</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PRT_PRINT.LABEL_GetPendingPrint(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>4c1vsw3vyu7ry</td><td>MUNDIAL</td><td>Execucoes 1218215308, elapsed total 334385.54s, buffer gets 138952</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PRT_PRINT.LABEL_GetPendingFile(P_PRINTER=&gt;:P_PRINTER, cur_OUT=&gt;:cur_OUT); end;</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>1avsjakmb2gz8</td><td>MUNDIAL</td><td>Execucoes 277578898, elapsed total 115806.95s, buffer gets 885997396</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">begin PKG_PTL_DRV.TAG_LoadNext(P_GATEWAY=&gt;:P_GATEWAY, P_RETURN_STS=&gt;:P_RETURN_STS, P_RETURN_MSG=&gt;:P_RETURN_MSG); end;</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>cf4qrqpq1nzq2</td><td>MUNDIAL</td><td>Execucoes 143338427, elapsed total 37918.83s, buffer gets 930790593</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT BMT_BOX_QTY FROM ( SELECT BMT.BMT_BOX_QTY FROM INV_BMT_BATCH_MASTER BMT WHERE BMT.BMT_ITM_ID = :B3 AND BMT.BMT_OWNER_ID = :B2 AND ((BMT.BMT_LOTE = :B1 ) OR (:B1 IS NULL)) ORDER BY BMT_DT_CREATED DESC) WHERE ROWNUM &lt; 2</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>6f6nskzzupyzy</td><td>MUNDIAL</td><td>Execucoes 95699617, elapsed total 1795.57s, buffer gets 146654664</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT GEN_TRL.TRL_USER, GEN_TRL.TRL_MACHINE FROM GEN_TRL WHERE ROWNUM = 1</div></td></tr>
+      <tr><td><span class="badge info">INFO</span></td><td>HIGH_EXECUTIONS</td><td>1acbgn8ksb7gh</td><td>MUNDIAL</td><td>Execucoes 67184013, elapsed total 6074.92s, buffer gets 686005687</td><td>SQL muito chamado. Avaliar cache na aplicacao, reducao de chamadas repetitivas, batch processing e binds. Pequenos ganhos podem ter alto impacto pelo volume.</td></tr>
+      <tr class="sql-row"><td colspan="6"><div class="sql-sample-label">Amostra SQL</div><div class="sql-sample">SELECT SUM(RSV.RSV_QTY_PICKED) FROM PICK_RSV RSV WHERE RSV_PLD_ID IN (SELECT PLD_ID FROM PICK_PLD PLD JOIN PICK_PKL PKL ON PKL_ID = PLD_PKL_ID AND PKL.PKL_ARE_ID = :B1 WHERE PLD.PLD_COL_ID = :B2 )</div></td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Necessidade de Revisao de Indices</h2>
+    <p class="note">O agente identificou SQLs com indicios de oportunidade de indice, mas este relatorio do cliente nao apresenta comandos de CREATE INDEX. A criacao deve ser validada tecnicamente pelo DBA antes de qualquer mudanca.</p>
+    <h3>MUNDIAL.INV_UA_UAS | SQL_ID 8yhzku5uv3fu9</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>UA_REF_EXT</td><td>31949</td><td>4113066812</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.ORD_CO_CUSTOMER_ORDERS | SQL_ID cp7cmq49j9qrg</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>CO_STATUS_VALUE</td><td>16614</td><td>1309605188</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.ORD_WAV_WAVES | SQL_ID 9x140va59b49y</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>WAV_STATUS_VALUE</td><td>413</td><td>1141706908</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.ORD_CO_CUSTOMER_ORDERS | SQL_ID 9y8uzx01wbn93</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>CO_STATUS_VALUE</td><td>12813</td><td>1015867611</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.ORD_WAV_WAVES | SQL_ID cff05famb0aqd</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>WAV_STATUS_VALUE</td><td>16161</td><td>1009742831</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.MND_WAL_WAV_LOAD | SQL_ID cff05famb0aqd</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>WAL_DT_LAST_UPDATE</td><td>16161</td><td>1009742831</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.HOST_TKD_H_TASK_DETAIL | SQL_ID 1cz92p8pwwyfa</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>TKD_LAST_UPDATE</td><td>67162</td><td>955534466</td><td>101</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.ORD_WAV_WAVES | SQL_ID 0u8f9rutjta39</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>WAV_STATUS_VALUE</td><td>7040</td><td>687436106</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.INV_UA_UAS | SQL_ID fbfv84um8h8x2</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>UA_BARCODE, UA_REF_EXT</td><td>3764</td><td>612660119</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+    <h3>MUNDIAL.INV_UA_UAS | SQL_ID ck75uhy8u3jyj</h3>
+    <table>
+      <tr><th>Colunas Candidatas</th><th>Exec</th><th>Buffers</th><th>Disk Reads</th><th>Evidencia</th><th>Orientacao</th></tr>
+      <tr><td>UA_BARCODE, UA_REF_EXT</td><td>3751</td><td>610544325</td><td>0</td><td>FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.</td><td>Validar seletividade, indices existentes, impacto em DML e janela de mudanca antes de aprovar criacao de indice.</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

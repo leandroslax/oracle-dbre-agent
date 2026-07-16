@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-07-12T01:05:06Z",
+  "mode": "LOCAL_RAG_NO_AI",
+  "context_count": 5,
+  "contexts": [
+    {
+      "id": "index_review",
+      "title": "Revisao de indices e SQL caro",
+      "severity": "info",
+      "evidence": "10 CREATE INDEX sugerido(s), 63 melhoria(s) de query e 15 candidato(s) de indice encontrados.",
+      "probable_cause": "- Predicado sem indice adequado. - Estatisticas desatualizadas. - Baixa seletividade da coluna. - Plano aceitavel para tabela pequena ou consulta analitica.",
+      "guidance": "Criar indice somente apos validar seletividade, impacto em DML, estatisticas e indices existentes parecidos. Em producao, preferir janela aprovada e teste com plano antes/depois.",
+      "validation": "```sql select * from table(dbms_xplan.display_cursor('<SQL_ID>', null, 'ALLSTATS LAST +PEEKED_BINDS')); select column_name, num_distinct, density, num_nulls, histogram from dba_tab_col_statistics where owner = '<OWNER>' and table_name = '<TABLE_NAME>'; select i.owner, i.index_name, i.uniqueness, i.status, i.visibility, listagg(ic.column_name, ', ') within group (order by ic.column_position) columns from dba_indexe...",
+      "source": "knowledge/oracle/index_review.md",
+      "score": 8
+    },
+    {
+      "id": "profile_security",
+      "title": "Profiles e seguranca",
+      "severity": "warning",
+      "evidence": "11 risco(s) de profile encontrados.",
+      "probable_cause": "- Profiles antigos sem politica de senha. - Usuarios de aplicacao usando `DEFAULT`. - Excecoes criadas sem revisao periodica.",
+      "guidance": "Alterar profile somente apos confirmar usuarios afetados e compatibilidade da aplicacao. Evitar bloqueio indevido de usuarios tecnicos.",
+      "validation": "```sql select profile, resource_name, limit from dba_profiles where resource_type = 'PASSWORD' order by profile, resource_name; select username, profile, account_status from dba_users where profile = '<PROFILE_NAME>' order by username; ```",
+      "source": "knowledge/oracle/profile_security.md",
+      "score": 7
+    },
+    {
+      "id": "production_policy",
+      "title": "Politica de mudanca em producao",
+      "severity": "info",
+      "evidence": "Politica de producao aplicada para orientar aprovacao e validacao previa.",
+      "probable_cause": "",
+      "guidance": "- O agente nunca executa acao corretiva automaticamente.",
+      "validation": "- Confirmar backup valido. - Confirmar filesystem e capacidade. - Confirmar impacto em aplicacao. - Registrar evidencias antes e depois.",
+      "source": "knowledge/policies/production.md",
+      "score": 5
+    },
+    {
+      "id": "rman_validation",
+      "title": "Validacao de backup RMAN",
+      "severity": "critical",
+      "evidence": "Finding de RMAN detectado na coleta.",
+      "probable_cause": "- Job de backup nao executou. - Backup terminou com `FAILED`, `COMPLETED WITH ERRORS` ou `COMPLETED WITH WARNINGS`. - Caminho de backup incorreto no `.env`. - Problema de espaco, permissao, canal ou archive log.",
+      "guidance": "Validar se existe backup recuperavel dentro da janela definida. Se houver falha, revisar log RMAN, espaco em disco, permissao do diretorio e status dos archive logs.",
+      "validation": "```bash rman target / ``` ```sql LIST BACKUP SUMMARY; LIST BACKUP OF DATABASE COMPLETED AFTER 'SYSDATE-7'; LIST ARCHIVELOG ALL COMPLETED AFTER 'SYSDATE-2'; RESTORE DATABASE VALIDATE; ```",
+      "source": "knowledge/oracle/rman_validation.md",
+      "score": 4
+    },
+    {
+      "id": "tablespace_capacity",
+      "title": "Capacidade de tablespaces",
+      "severity": "warning",
+      "evidence": "Termos encontrados: TABLESPACE, AUTOEXTEND",
+      "probable_cause": "- Crescimento natural do banco. - Datafiles sem autoextend ou com maxsize baixo. - Retencao alta de historico. - Processo de carga ou expurgo pendente.",
+      "guidance": "Antes de adicionar datafile, confirmar se os datafiles atuais ainda podem crescer e se o filesystem suporta o crescimento. Quando necessario, adicionar datafile em janela aprovada.",
+      "validation": "```sql select tablespace_name, file_name, bytes/1024/1024/1024 gb, autoextensible, maxbytes/1024/1024/1024 max_gb from dba_data_files order by tablespace_name, file_name; ``` ```bash df -h ```",
+      "source": "knowledge/oracle/tablespace_capacity.md",
+      "score": 2
+    }
+  ]
+}

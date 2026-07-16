@@ -1,0 +1,16 @@
+id: filesystem_full
+title: Filesystem low free space
+risk: high
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Confirm mount point.
+  - Identify largest directories.
+  - Confirm whether files are Oracle-managed.
+action_template: |
+  df -h <PATH>
+  du -sh <PATH>/* 2>/dev/null | sort -h
+validation:
+  - Recheck free space.
+rollback:
+  - No automatic deletion allowed.

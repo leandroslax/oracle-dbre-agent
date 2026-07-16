@@ -1,0 +1,76 @@
+{
+  "topics": [
+    {
+      "id": "invalid_objects",
+      "title": "Objetos invalidos",
+      "source": "knowledge/oracle/invalid_objects.md",
+      "keywords": ["INVALID_OBJECTS", "INVALID_OBJECT_DETAIL", "DBA_OBJECTS", "DBA_ERRORS", "COMPILE_SCHEMA"],
+      "evidence_files": ["health.out"],
+      "severity": "warning"
+    },
+    {
+      "id": "rman_validation",
+      "title": "Validacao de backup RMAN",
+      "source": "knowledge/oracle/rman_validation.md",
+      "keywords": ["rman_backup_age", "rman_path", "rman_bad_status", "RMAN_LAST_SUCCESS", "RMAN_RECENT_BAD_STATUS_COUNT"],
+      "evidence_files": ["findings.json", "rman_status.out", "metrics.json"],
+      "severity": "critical"
+    },
+    {
+      "id": "datapump_validation",
+      "title": "Validacao de backup Data Pump",
+      "source": "knowledge/oracle/datapump_validation.md",
+      "keywords": ["datapump_age", "datapump_failed_status", "datapump_unknown_status", "datapump_log_missing", "datapump_log_status"],
+      "evidence_files": ["findings.json", "metrics.json"],
+      "severity": "warning"
+    },
+    {
+      "id": "index_review",
+      "title": "Revisao de indices e SQL caro",
+      "source": "knowledge/oracle/index_review.md",
+      "keywords": ["INDEX_CANDIDATE", "INDEX_RECOMMENDATION", "QUERY_REC", "TABLE ACCESS FULL", "SQL_ID"],
+      "evidence_files": ["index_candidates.out", "index_recommendations.out", "query_recommendations.out"],
+      "severity": "info"
+    },
+    {
+      "id": "tablespace_capacity",
+      "title": "Capacidade de tablespaces",
+      "source": "knowledge/oracle/tablespace_capacity.md",
+      "keywords": ["tablespace_usage", "TABLESPACE", "AUTOEXTEND", "MAXSIZE", "filesystem_free"],
+      "evidence_files": ["findings.json", "tablespaces.out", "metrics.json"],
+      "severity": "warning"
+    },
+    {
+      "id": "alert_log_server_errors",
+      "title": "Alert log com erros ORA do servidor",
+      "source": "knowledge/oracle/alert_log_server_errors.md",
+      "keywords": ["alert_log_errors", "ORA-", "ORA-00600", "ORA-07445", "ORA-04031", "ORA-01652", "ORA-19809"],
+      "evidence_files": ["findings.json", "alert_errors.out"],
+      "severity": "critical"
+    },
+    {
+      "id": "profile_security",
+      "title": "Profiles e seguranca",
+      "source": "knowledge/oracle/profile_security.md",
+      "keywords": ["profile_security", "PROFILE_RISK", "FAILED_LOGIN_ATTEMPTS", "PASSWORD_LIFE_TIME"],
+      "evidence_files": ["findings.json", "profiles.out"],
+      "severity": "warning"
+    },
+    {
+      "id": "jobs_locks",
+      "title": "Jobs e sessoes bloqueantes",
+      "source": "knowledge/oracle/jobs_locks.md",
+      "keywords": ["oracle_job_failed", "blocking_session", "DBA_SCHEDULER_JOB_RUN_DETAILS", "BLOCKING_SESSION"],
+      "evidence_files": ["findings.json"],
+      "severity": "warning"
+    },
+    {
+      "id": "production_policy",
+      "title": "Politica de mudanca em producao",
+      "source": "knowledge/policies/production.md",
+      "keywords": ["critical", "warning", "CREATE INDEX", "ALTER TABLESPACE", "ALTER PROFILE", "COMPILE"],
+      "evidence_files": ["findings.json", "index_recommendations.out", "health.out", "profiles.out"],
+      "severity": "info"
+    }
+  ]
+}

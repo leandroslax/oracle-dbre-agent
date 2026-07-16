@@ -1,0 +1,15 @@
+id: review_alert_log
+title: Review Oracle alert log errors
+risk: low
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Locate alert log from V$DIAG_INFO.
+  - Filter critical ORA/TNS entries.
+action_template: |
+  grep -Ei 'ORA-00600|ORA-07445|ORA-04031|ORA-01555|ORA-01652|ORA-01653|ORA-19809|ORA-19815|TNS-|Fatal|WARNING' <ALERT_LOG_PATH> | tail -100
+validation:
+  - Confirm whether errors are recurring.
+  - Correlate with incidents, backups, archive generation and OS events.
+rollback:
+  - Diagnostic only.

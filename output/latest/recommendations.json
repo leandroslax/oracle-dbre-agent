@@ -1,0 +1,7 @@
+{
+  "run_id": "20260626_162036",
+  "mode": "RECOMMEND_APPROVAL",
+  "auto_execute": false,
+  "recommendation_count": 2,
+  "message": "Shell analyzer generated action_plan.md. Corrective actions require approval."
+}

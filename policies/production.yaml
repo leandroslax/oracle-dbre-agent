@@ -1,0 +1,27 @@
+environment: PRE-PRODUCAO
+default_auto_execute: false
+
+auto_execute:
+  - collect_diagnostics
+  - generate_report
+  - send_alert
+
+require_approval:
+  - add_datafile
+  - resize_datafile
+  - kill_session
+  - restart_listener
+  - run_rman_crosscheck
+  - purge_files
+  - change_parameter
+
+forbidden:
+  - drop_object
+  - shutdown_database
+  - delete_archivelog_without_backup_validation
+  - change_sys_password
+
+approval:
+  approver_group: DBA
+  email: dba@slax.com.br
+  evidence_required: true

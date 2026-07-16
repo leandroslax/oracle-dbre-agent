@@ -1,0 +1,23 @@
+id: diagnose_job
+title: Diagnose failed Oracle Scheduler job
+risk: low
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Identify failed job name and owner.
+  - Review DBA_SCHEDULER_JOB_RUN_DETAILS for error stack.
+  - Review procedure/package referenced by the error.
+action_template: |
+  select owner, job_name, enabled, state
+  from dba_scheduler_jobs
+  where job_name = '<JOB_NAME>';
+
+  select log_date, status, error#, additional_info
+  from dba_scheduler_job_run_details
+  where job_name = '<JOB_NAME>'
+  order by log_date desc;
+validation:
+  - Confirm whether the job failed again after the correction window.
+  - Confirm business owner impact before changing job code or parameters.
+rollback:
+  - Diagnostic only. No automatic code or scheduler changes.

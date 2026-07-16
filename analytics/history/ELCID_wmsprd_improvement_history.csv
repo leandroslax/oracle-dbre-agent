@@ -1,0 +1,6 @@
+collected_at,host,sid,query_improvements,index_recommendations,index_candidates,profile_risks,critical,warning,overall_score,performance_score,index_execs,index_buffers
+2026-07-12T02:51:39Z,ELCID,wmsprd,49,10,15,11,0,1,97,90,175828,12465907197
+2026-07-12T03:02:39Z,ELCID,wmsprd,49,10,15,11,0,1,97,90,175828,12465907197
+2026-07-12T03:14:17Z,ELCID,wmsprd,49,10,15,11,0,1,97,90,175828,12465907197
+2026-07-12T11:53:12Z,ELCID,wmsprd,49,10,15,11,0,1,97,90,175828,12465907197
+2026-07-12T12:02:18Z,ELCID,wmsprd,49,10,15,11,0,1,97,90,175828,12465907197

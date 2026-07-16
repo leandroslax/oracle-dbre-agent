@@ -1,0 +1,100 @@
+<svg width="1400" height="760" viewBox="0 0 1400 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="1260" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08131F"/>
+      <stop offset="0.55" stop-color="#0E2236"/>
+      <stop offset="1" stop-color="#0F3D4B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="840" y1="140" x2="1220" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="170" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="1400" height="760" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="32" flood-color="#02111B" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect x="20" y="20" width="1360" height="720" rx="36" fill="url(#bg)"/>
+  <g opacity="0.12">
+    <path d="M86 126H1314" stroke="#8FB7C7"/>
+    <path d="M86 206H1314" stroke="#8FB7C7"/>
+    <path d="M86 286H1314" stroke="#8FB7C7"/>
+    <path d="M86 366H1314" stroke="#8FB7C7"/>
+    <path d="M86 446H1314" stroke="#8FB7C7"/>
+    <path d="M86 526H1314" stroke="#8FB7C7"/>
+    <path d="M86 606H1314" stroke="#8FB7C7"/>
+    <path d="M186 80V680" stroke="#8FB7C7"/>
+    <path d="M306 80V680" stroke="#8FB7C7"/>
+    <path d="M426 80V680" stroke="#8FB7C7"/>
+    <path d="M546 80V680" stroke="#8FB7C7"/>
+    <path d="M666 80V680" stroke="#8FB7C7"/>
+    <path d="M786 80V680" stroke="#8FB7C7"/>
+    <path d="M906 80V680" stroke="#8FB7C7"/>
+    <path d="M1026 80V680" stroke="#8FB7C7"/>
+    <path d="M1146 80V680" stroke="#8FB7C7"/>
+  </g>
+
+  <circle cx="1060" cy="188" r="122" fill="#12394A" opacity="0.85"/>
+  <circle cx="1118" cy="244" r="138" fill="url(#accent)" opacity="0.18"/>
+  <circle cx="1188" cy="154" r="62" fill="#2DD4BF" opacity="0.18"/>
+
+  <text x="96" y="150" fill="#78E8D9" font-family="Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="2.8">ORACLE RELIABILITY REVIEW TOOLKIT</text>
+  <text x="96" y="244" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700">Oracle DBRE Agent</text>
+  <text x="96" y="302" fill="#D7E6EE" font-family="Segoe UI, Arial, sans-serif" font-size="28">Coleta tecnica local, analise orientada por evidencias</text>
+  <text x="96" y="342" fill="#D7E6EE" font-family="Segoe UI, Arial, sans-serif" font-size="28">e relatorios executivos e tecnicos para Oracle em Linux.</text>
+
+  <text x="96" y="420" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="22">Shell + SQL collector</text>
+  <text x="96" y="456" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="22">Recommendation-only action model</text>
+  <text x="96" y="492" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="22">HTML reports, suggested SQL and local history</text>
+
+  <g filter="url(#shadow)">
+    <rect x="792" y="118" width="496" height="508" rx="28" fill="#0A1622" fill-opacity="0.8" stroke="#2B4857"/>
+    <rect x="830" y="158" width="420" height="120" rx="22" fill="#0F2330"/>
+    <text x="858" y="198" fill="#8CB7C4" font-family="Segoe UI, Arial, sans-serif" font-size="18">Current review</text>
+    <text x="858" y="246" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700">91 / 100</text>
+    <text x="1094" y="246" fill="#78E8D9" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">LOW RISK</text>
+    <rect x="858" y="264" width="320" height="12" rx="6" fill="#153042"/>
+    <rect x="858" y="264" width="292" height="12" rx="6" fill="url(#accent)"/>
+
+    <rect x="830" y="304" width="196" height="132" rx="22" fill="#0F2330"/>
+    <text x="854" y="344" fill="#8CB7C4" font-family="Segoe UI, Arial, sans-serif" font-size="18">Deliverables</text>
+    <text x="854" y="392" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">3</text>
+    <text x="854" y="420" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="18">Client report</text>
+    <text x="854" y="444" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="18">DBA action plan</text>
+
+    <rect x="1054" y="304" width="196" height="132" rx="22" fill="#0F2330"/>
+    <text x="1078" y="344" fill="#8CB7C4" font-family="Segoe UI, Arial, sans-serif" font-size="18">Approval model</text>
+    <text x="1078" y="392" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Safe by design</text>
+    <text x="1078" y="424" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="18">No automatic DDL</text>
+
+    <rect x="830" y="462" width="420" height="126" rx="22" fill="#0F2330"/>
+    <text x="858" y="500" fill="#8CB7C4" font-family="Segoe UI, Arial, sans-serif" font-size="18">Coverage</text>
+    <rect x="858" y="522" width="352" height="10" rx="5" fill="#163143"/>
+    <rect x="858" y="522" width="332" height="10" rx="5" fill="#2DD4BF"/>
+    <rect x="858" y="546" width="318" height="10" rx="5" fill="#163143"/>
+    <rect x="858" y="546" width="268" height="10" rx="5" fill="#38BDF8"/>
+    <rect x="858" y="570" width="280" height="10" rx="5" fill="#163143"/>
+    <rect x="858" y="570" width="226" height="10" rx="5" fill="#6EE7B7"/>
+    <text x="1218" y="530" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="14">Availability</text>
+    <text x="1186" y="554" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="14">Capacity</text>
+    <text x="1142" y="578" fill="#9BC0CD" font-family="Segoe UI, Arial, sans-serif" font-size="14">Backup</text>
+  </g>
+
+  <g>
+    <rect x="96" y="568" width="168" height="48" rx="24" fill="url(#chip)" stroke="#2B4857"/>
+    <text x="132" y="599" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="18">Oracle + Linux</text>
+
+    <rect x="278" y="568" width="152" height="48" rx="24" fill="url(#chip)" stroke="#2B4857"/>
+    <text x="315" y="599" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="18">HTML reports</text>
+
+    <rect x="444" y="568" width="178" height="48" rx="24" fill="url(#chip)" stroke="#2B4857"/>
+    <text x="477" y="599" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="18">Suggested SQL</text>
+
+    <rect x="636" y="568" width="148" height="48" rx="24" fill="url(#chip)" stroke="#2B4857"/>
+    <text x="679" y="599" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="18">Local RAG</text>
+  </g>
+</svg>

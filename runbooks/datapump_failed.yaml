@@ -1,0 +1,16 @@
+id: datapump_failed
+title: Diagnose stale or failed Data Pump backup
+risk: medium
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Confirm expected Data Pump schedule.
+  - Locate latest .dmp and .log files.
+  - Review expdp log for ORA errors.
+action_template: |
+  find <DATAPUMP_PATH> -type f \( -name "*.dmp" -o -name "*.log" \) -mtime -7 -ls
+validation:
+  - Confirm a recent dump exists.
+  - Confirm export log ended successfully.
+rollback:
+  - Diagnostic only.

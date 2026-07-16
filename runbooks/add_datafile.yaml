@@ -1,0 +1,18 @@
+id: add_datafile
+title: Add datafile to tablespace
+risk: high
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Confirm affected tablespace.
+  - Confirm datafile pattern and filesystem free space.
+  - Confirm recent backup status.
+action_template: |
+  ALTER TABLESPACE <TABLESPACE_NAME> ADD DATAFILE
+  '<DATAFILE_PATH>'
+  SIZE <SIZE_GB>G AUTOEXTEND ON NEXT 1G MAXSIZE 32G;
+validation:
+  - Recheck tablespace usage.
+  - Confirm datafile is online.
+rollback:
+  - No automatic rollback. Escalate to DBA.

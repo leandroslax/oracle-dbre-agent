@@ -1,0 +1,17 @@
+id: rman_failed
+title: Diagnose RMAN backup failure
+risk: medium
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Locate latest RMAN log.
+  - Check filesystem free space.
+  - Check ORA/RMAN errors.
+action_template: |
+  rman target /
+  LIST BACKUP SUMMARY;
+validation:
+  - Confirm latest successful backup.
+  - Confirm no critical RMAN errors.
+rollback:
+  - Diagnostic only.

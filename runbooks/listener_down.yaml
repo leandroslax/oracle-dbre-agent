@@ -1,0 +1,16 @@
+id: listener_down
+title: Diagnose or start Oracle listener
+risk: medium
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Run lsnrctl status.
+  - Confirm database instance is online.
+  - Check listener log for recent errors.
+action_template: |
+  lsnrctl start
+validation:
+  - Run lsnrctl status.
+  - Confirm service registration.
+rollback:
+  - Stop listener only if explicitly approved.

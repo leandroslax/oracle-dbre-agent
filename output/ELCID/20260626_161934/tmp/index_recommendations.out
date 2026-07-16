@@ -1,0 +1,23 @@
+
+HOST_NAME                          INSTANCE_NAME                                    STATUS                               Startup time
+---------------------------------- ------------------------------------------------ ------------------------------------ ------------------------------------------------------
+LOGINS                         CONNECTED
+------------------------------ ---------------------------------
+ELCID                              wmsprd                                           OPEN                                 15-MAR-2026 09:32
+ALLOWED                        CURRENT
+
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+INDEX_RECOMMENDATION|1|MUNDIAL|INV_UA_UAS|8yhzku5uv3fu9|31949|4110440124|0|UA_REF_EXT|CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_1 ON MUNDIAL.INV_UA_UAS (UA_REF_EXT) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|2|MUNDIAL|ORD_CO_CUSTOMER_ORDERS|cp7cmq49j9qrg|16612|1309446978|0|CO_STATUS_VALUE|CREATE INDEX MUNDIAL.IX_DBA_ORD_CO_CUSTOMER__2 ON MUNDIAL.ORD_CO_CUSTOMER_ORDERS (CO_STATUS_VALUE) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|3|MUNDIAL|ORD_WAV_WAVES|9x140va59b49y|413|1141706908|0|WAV_STATUS_VALUE|CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_3 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|4|MUNDIAL|ORD_CO_CUSTOMER_ORDERS|9y8uzx01wbn93|12813|1015867611|0|CO_STATUS_VALUE|CREATE INDEX MUNDIAL.IX_DBA_ORD_CO_CUSTOMER__4 ON MUNDIAL.ORD_CO_CUSTOMER_ORDERS (CO_STATUS_VALUE) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|5|MUNDIAL|ORD_WAV_WAVES|cff05famb0aqd|16159|1008545639|0|WAV_STATUS_VALUE|CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_5 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|6|MUNDIAL|MND_WAL_WAV_LOAD|cff05famb0aqd|16159|1008545639|0|WAL_DT_LAST_UPDATE|CREATE INDEX MUNDIAL.IX_DBA_MND_WAL_WAV_LOAD_6 ON MUNDIAL.MND_WAL_WAV_LOAD (WAL_DT_LAST_UPDATE) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|7|MUNDIAL|HOST_TKD_H_TASK_DETAIL|1cz92p8pwwyfa|67153|955406738|101|TKD_LAST_UPDATE|CREATE INDEX MUNDIAL.IX_DBA_HOST_TKD_H_TASK__7 ON MUNDIAL.HOST_TKD_H_TASK_DETAIL (TKD_LAST_UPDATE) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|8|MUNDIAL|ORD_WAV_WAVES|0u8f9rutjta39|7040|687436106|0|WAV_STATUS_VALUE|CREATE INDEX MUNDIAL.IX_DBA_ORD_WAV_WAVES_8 ON MUNDIAL.ORD_WAV_WAVES (WAV_STATUS_VALUE) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|9|MUNDIAL|INV_UA_UAS|fbfv84um8h8x2|3764|612660119|0|UA_BARCODE, UA_REF_EXT|CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_9 ON MUNDIAL.INV_UA_UAS (UA_BARCODE, UA_REF_EXT) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+INDEX_RECOMMENDATION|10|MUNDIAL|INV_UA_UAS|ck75uhy8u3jyj|3751|610544325|0|UA_BARCODE, UA_REF_EXT|CREATE INDEX MUNDIAL.IX_DBA_INV_UA_UAS_10 ON MUNDIAL.INV_UA_UAS (UA_BARCODE, UA_REF_EXT) ONLINE;|FULL TABLE ACCESS with predicate columns inferred from execution plan. Validate selectivity, existing indexes and DML impact before approval.
+Elapsed: 00:00:10.95

@@ -1,0 +1,18 @@
+id: review_index_candidates
+title: Review candidate SQL statements for indexing
+risk: medium
+requires_approval: true
+auto_execute: false
+prechecks:
+  - Review execution plan with DBMS_XPLAN.DISPLAY_CURSOR.
+  - Confirm predicates, joins and filter columns.
+  - Validate column cardinality and histogram.
+  - Estimate DML overhead before creating indexes.
+action_template: |
+  select * from table(dbms_xplan.display_cursor('<SQL_ID>', null, 'ALLSTATS LAST +PEEKED_BINDS +OUTLINE'));
+  CREATE INDEX <OWNER>.<IDX_NAME> ON <OWNER>.<TABLE_NAME> (<COLUMN_LIST>) ONLINE;
+validation:
+  - Compare elapsed time, buffer gets and plan hash before/after.
+  - Validate no regression on DML-heavy routines.
+rollback:
+  - DROP INDEX <OWNER>.<IDX_NAME>;

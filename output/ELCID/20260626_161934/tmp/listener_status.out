@@ -1,0 +1,26 @@
+
+LSNRCTL for Linux: Version 12.2.0.1.0 - Production on 26-JUN-2026 16:19:34
+
+Copyright (c) 1991, 2016, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC1)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 12.2.0.1.0 - Production
+Start Date                15-MAR-2026 09:32:16
+Uptime                    103 days 6 hr. 47 min. 18 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /u01/app/oracle/product/12.2.0/dbhome_1/network/admin/listener.ora
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC1)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.80.0.78)(PORT=1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.16.240.13)(PORT=1521)))
+Services Summary...
+Service "wmsprd" has 1 instance(s).
+  Instance "wmsprd", status UNKNOWN, has 1 handler(s) for this service...
+Service "wmsqa" has 1 instance(s).
+  Instance "wmsqa", status UNKNOWN, has 1 handler(s) for this service...
+The command completed successfully

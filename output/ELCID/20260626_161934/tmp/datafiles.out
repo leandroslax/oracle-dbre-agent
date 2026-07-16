@@ -1,0 +1,40 @@
+
+HOST_NAME                          INSTANCE_NAME                                    STATUS                               Startup time
+---------------------------------- ------------------------------------------------ ------------------------------------ ------------------------------------------------------
+LOGINS                         CONNECTED
+------------------------------ ---------------------------------
+ELCID                              wmsprd                                           OPEN                                 15-MAR-2026 09:32
+ALLOWED                        CURRENT
+
+
+1 row selected.
+
+Elapsed: 00:00:00.00
+DATAFILE|STATSPACK|14|/u02/oradata/wmsprd/STATSPACK01.dbf|0.10|YES|32.00
+DATAFILE|STATSPACK|15|/u02/oradata/wmsprd/STATSPACK02.dbf|0.10|YES|32.00
+DATAFILE|STATSPACK|16|/u02/oradata/wmsprd/STATSPACK03.dbf|0.10|YES|32.00
+DATAFILE|STATSPACK|17|/u02/oradata/wmsprd/STATSPACK04.dbf|0.10|YES|32.00
+DATAFILE|SYSAUX|3|/u02/oradata/wmsprd/sysaux01.dbf|20.51|YES|32.00
+DATAFILE|SYSAUX|28|/u02/oradata/wmsprd/sysaux02.dbf|4.00|YES|16.00
+DATAFILE|SYSTEM|1|/u02/oradata/wmsprd/system01.dbf|0.91|YES|32.00
+DATAFILE|SYSTEM|27|/u02/oradata/wmsprd/system02.dbf|2.00|YES|8.00
+DATAFILE|UNDOTBS1|4|/u02/oradata/wmsprd/undotbs01.dbf|17.91|YES|32.00
+DATAFILE|USERS|7|/u02/oradata/wmsprd/users01.dbf|0.10|YES|32.00
+DATAFILE|WMS_HIS|5|/u02/oradata/wmsprd/WMS_HIS01.dbf|32.00|YES|32.00
+DATAFILE|WMS_HIS|8|/u02/oradata/wmsprd/WMS_HIS02.dbf|32.00|YES|32.00
+DATAFILE|WMS_HIS|9|/u02/oradata/wmsprd/WMS_HIS03.dbf|32.00|YES|32.00
+DATAFILE|WMS_HIS|10|/u02/oradata/wmsprd/WMS_HIS04.dbf|32.00|YES|32.00
+DATAFILE|WMS_HIS|22|/u02/oradata/wmsprd/WMS_HIS05.dbf|9.77|YES|32.00
+DATAFILE|WMS_HIS|23|/u02/oradata/wmsprd/WMS_HIS06.dbf|9.28|YES|32.00
+DATAFILE|WMS_HIS|24|/u02/oradata/wmsprd/WMS_HIS07.dbf|3.00|YES|31.00
+DATAFILE|WMS_HIS|25|/u02/oradata/wmsprd/WMS_HIS08.dbf|3.00|YES|31.00
+DATAFILE|WMS_HIS|26|/u02/oradata/wmsprd/WMS_HIS09.dbf|3.00|YES|31.00
+DATAFILE|WMS_IND|18|/u02/oradata/wmsprd/WMS_IND01.dbf|4.49|YES|32.00
+DATAFILE|WMS_IND|19|/u02/oradata/wmsprd/WMS_IND02.dbf|0.29|YES|32.00
+DATAFILE|WMS_IND|20|/u02/oradata/wmsprd/WMS_IND03.dbf|0.29|YES|32.00
+DATAFILE|WMS_IND|21|/u02/oradata/wmsprd/WMS_IND04.dbf|2.34|YES|32.00
+DATAFILE|WMS_TAB|2|/u02/oradata/wmsprd/WMS_TAB01.dbf|7.03|YES|32.00
+DATAFILE|WMS_TAB|11|/u02/oradata/wmsprd/WMS_TAB02.dbf|0.49|YES|32.00
+DATAFILE|WMS_TAB|12|/u02/oradata/wmsprd/WMS_TAB03.dbf|0.49|YES|32.00
+DATAFILE|WMS_TAB|13|/u02/oradata/wmsprd/WMS_TAB04.dbf|2.54|YES|32.00
+Elapsed: 00:00:00.03
