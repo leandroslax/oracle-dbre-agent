@@ -78,13 +78,13 @@
   </g>
 
   <g>
-    <path d="M1142 432H1232" stroke="url(#arrow)" stroke-width="8" stroke-linecap="round"/>
-    <path d="M1218 416L1248 432L1218 448" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1142 432H1214" stroke="url(#arrow)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1200 416L1230 432L1200 448" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <g filter="url(#cardShadow)">
-    <rect x="1250" y="290" width="70" height="286" rx="28" fill="#0F172A"/>
-    <g transform="translate(1268 320)">
+    <rect x="1232" y="290" width="70" height="286" rx="28" fill="#0F172A"/>
+    <g transform="translate(1250 320)">
       <rect x="0" y="0" width="34" height="220" rx="17" fill="#162334"/>
       <rect x="8" y="18" width="18" height="124" rx="9" fill="#2DD4BF"/>
       <rect x="8" y="154" width="18" height="38" rx="9" fill="#38BDF8"/>
@@ -92,8 +92,8 @@
   </g>
 
   <g filter="url(#cardShadow)">
-    <rect x="1110" y="602" width="210" height="96" rx="24" fill="#0F172A"/>
-    <text x="1140" y="640" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="18">History retention</text>
-    <text x="1140" y="676" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Trend + evidence</text>
+    <rect x="1030" y="602" width="302" height="102" rx="24" fill="#0F172A"/>
+    <text x="1181" y="641" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="18">History retention</text>
+    <text x="1181" y="678" text-anchor="middle" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Trend + evidence</text>
   </g>
 </svg>
