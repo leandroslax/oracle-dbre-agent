@@ -160,4 +160,3 @@ Este repositorio ainda nao declara uma licenca. Antes de publicar, adicione um a
 ## Creditos
 
 Mantido por Allied IT / SLAX.
-# oracle-dbre-agent
